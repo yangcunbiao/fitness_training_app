@@ -6,6 +6,7 @@ import 'formula.dart';
 import 'report.dart';
 import 'training_store.dart';
 import 'ui_common.dart';
+import 'workout_time.dart';
 
 typedef DetailData = ({
   RowData card,
@@ -25,11 +26,13 @@ class DetailPage extends StatefulWidget {
     required this.card,
     required this.part,
     required this.parentId,
+    this.startedAt,
   });
   final TrainingStore store;
   final TrainingMode mode;
   final RowData card;
   final String part, parentId;
+  final DateTime? startedAt;
 
   @override
   State<DetailPage> createState() => _DetailPageState();
@@ -123,6 +126,7 @@ class _DetailPageState extends State<DetailPage> {
           slot['reps']?.toString() ?? '',
         );
     final next = isWeight ? (value, existing.$2) : (existing.$1, value);
+    final recordedAt = DateTime.now();
     input[(group, no)] = next;
     setState(() => pending.add(group));
     queued = queued.then((_) async {
@@ -132,6 +136,7 @@ class _DetailPageState extends State<DetailPage> {
           no,
           weight: weightGrams(next.$1),
           reps: int.tryParse(next.$2),
+          recordedAt: recordedAt,
         );
         saveErrors.remove((group, no));
       } catch (error) {
@@ -179,7 +184,16 @@ class _DetailPageState extends State<DetailPage> {
   Widget build(BuildContext context) => PopScope(
     canPop: !busy,
     child: Scaffold(
-      appBar: AppBar(title: const Text('动作详情')),
+      appBar: AppBar(
+        title: const Text('动作详情'),
+        actions: [
+          if (widget.startedAt case final start?)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: WorkoutTimer(start),
+            ),
+        ],
+      ),
       body: AsyncContent(data, (value) {
         inputOrder.clear();
         if (mode.isWorkout) {

@@ -48,6 +48,47 @@ enum TrainingMode {
 
 typedef TrainingGroup = ({RowData group, List<RowData> slots});
 
+class WorkoutTime {
+  const WorkoutTime({this.start, this.end, this.durationOnly, this.source});
+
+  factory WorkoutTime.fromRow(RowData row) => WorkoutTime(
+    start: readTime(row, 'started_at'),
+    end: row['started_at'] == null ? null : readTime(row, 'finished_at'),
+    durationOnly: row['started_at'] == null
+        ? row.optionalInt('duration_seconds')
+        : null,
+    source: row.optionalText('time_source'),
+  );
+
+  static DateTime? readTime(RowData row, String key) {
+    final value = row.optionalText(key);
+    return value == null ? null : DateTime.parse(value).toLocal();
+  }
+
+  final DateTime? start, end;
+  final int? durationOnly;
+  final String? source;
+
+  int? get seconds => start != null && end != null
+      ? end!.difference(start!).inSeconds
+      : durationOnly;
+
+  void validate() {
+    if ((start == null) != (end == null)) {
+      throw const FormatException('请同时填写开始和结束时间，或只填写时长');
+    }
+    if (start != null && end!.isBefore(start!)) {
+      throw const FormatException('结束时间不能早于开始时间，跨天请调整日期');
+    }
+    if (end != null && end!.isAfter(DateTime.now())) {
+      throw const FormatException('结束时间不能晚于当前时间');
+    }
+    if (durationOnly != null && durationOnly! < 0) {
+      throw const FormatException('训练时长不能为负数');
+    }
+  }
+}
+
 class TrainingStore {
   TrainingStore(this.db);
   final TrainingDatabase db;
@@ -248,8 +289,11 @@ class TrainingStore {
     '(SELECT 1 FROM template_sets g WHERE g.template_exercise_id=x.id)) ORDER BY t.name',
     [part],
   );
-  Future<RowData> session(TrainingMode mode, String id) =>
-      db.one('SELECT * FROM ${mode.parent} WHERE id = ?', [id]);
+  Future<RowData> session(TrainingMode mode, String id) => db.one(
+    'SELECT s.*, p.name AS part FROM ${mode.parent} s '
+    'JOIN body_parts p ON p.id=s.body_part_id WHERE s.id=?',
+    [id],
+  );
   Future<List<RowData>> cards(TrainingMode mode, String id) => db.rows(
     'SELECT x.*, e.name exercise_name, '
     '(SELECT COUNT(*) FROM ${mode.groups} g WHERE g.${mode.groupParent}=x.id) AS group_count, '
@@ -332,6 +376,16 @@ class TrainingStore {
     TrainingMode? sourceMode,
     String? sourceId,
   }) => db.transaction(() async {
+    final now = DateTime.now();
+    final timed = date == localDate(now);
+    if (timed) {
+      final running = await db.rows(
+        "SELECT title FROM workouts WHERE status='draft' AND started_at IS NOT NULL LIMIT 1",
+      );
+      if (running.isNotEmpty) {
+        throw FormatException('「${running.first.str('title')}」正在计时，请从首页进入并完成训练');
+      }
+    }
     final id = TrainingDatabase.id();
     final partName = (await db.one('SELECT name FROM body_parts WHERE id = ?', [
       part,
@@ -343,7 +397,8 @@ class TrainingStore {
       'body_part_id': part,
       'status': 'draft',
       'source': 'manual',
-      'created_at': utcNow(),
+      'created_at': now.toUtc().toIso8601String(),
+      if (timed) 'started_at': now.toUtc().toIso8601String(),
     });
     if (sourceMode != null && sourceId != null) {
       await _replaceWorkoutSource(id, part, sourceMode, sourceId);
@@ -369,8 +424,12 @@ class TrainingStore {
       part,
     ])).str('name');
     await db.customStatement(
-      'UPDATE workouts SET body_part_id=?, title=?, training_date=? WHERE id=?',
-      [part, title.trim().isEmpty ? '$partName训练' : title.trim(), date, id],
+      'UPDATE workouts SET body_part_id=?, title=?, training_date=?, started_at=? WHERE id=?',
+      [
+        part, title.trim().isEmpty ? '$partName训练' : title.trim(), date,
+        date == current['training_date'] ? current['started_at'] : null,
+        id,
+      ],
     );
     if (replace) await _replaceWorkoutSource(id, part, sourceMode, sourceId);
   });
@@ -777,6 +836,7 @@ class TrainingStore {
     int slot, {
     required int? weight,
     required int? reps,
+    DateTime? recordedAt,
   }) => db.transaction(() async {
     await _editableGroup(TrainingMode.workout, group);
     final previous = await db.one(
@@ -789,9 +849,15 @@ class TrainingStore {
       return;
     }
     await db.customStatement(
-      'UPDATE workout_set_entries SET input_weight_g=?, reps=?, result_status=? '
+      'UPDATE workout_set_entries SET input_weight_g=?, reps=?, result_status=?, recorded_at=? '
       'WHERE workout_set_id=? AND slot_no=?',
-      [weight, reps, _result(weight, reps), group, slot],
+      [
+        weight, reps, _result(weight, reps),
+        weight == null && reps == null
+            ? null
+            : (recordedAt ?? DateTime.now()).toUtc().toIso8601String(),
+        group, slot,
+      ],
     );
     await _markPending(group);
   });
@@ -924,10 +990,54 @@ class TrainingStore {
     [workout],
   )).number('count');
 
-  Future<void> finish(String workout) => db.customStatement(
-    "UPDATE workouts SET status='completed', finished_at=? WHERE id=? AND status='draft'",
-    [utcNow(), workout],
+  Future<void> cancelEmptyTimer(String workout) => db.customStatement(
+    "UPDATE workouts SET started_at=NULL WHERE id=? AND status='draft' "
+    'AND NOT EXISTS (SELECT 1 FROM workout_exercises WHERE workout_id=workouts.id)',
+    [workout],
   );
+
+  Future<DateTime?> lastEntryTime(String workout) async {
+    final row = await db.one(
+      'SELECT MAX(e.recorded_at) AS last_entry FROM workout_exercises x '
+      'JOIN workout_sets g ON g.workout_exercise_id=x.id '
+      'JOIN workout_set_entries e ON e.workout_set_id=g.id WHERE x.workout_id=?',
+      [workout],
+    );
+    return WorkoutTime.readTime(row, 'last_entry');
+  }
+
+  Future<void> finish(String workout, {WorkoutTime? time}) =>
+      db.transaction(() async {
+        final row = await session(TrainingMode.workout, workout);
+        if (row['status'] != 'draft') throw const FormatException('训练已完成');
+        final start = WorkoutTime.readTime(row, 'started_at');
+        final result = time ?? (start == null
+            ? const WorkoutTime()
+            : WorkoutTime(start: start, end: DateTime.now(), source: 'auto'));
+        await _saveTime(workout, result);
+      });
+
+  Future<void> editCompletedTime(String workout, WorkoutTime time) =>
+      db.transaction(() async {
+        await _requireCompletedWorkout(workout);
+        await _saveTime(workout, time);
+      });
+
+  Future<void> _saveTime(String workout, WorkoutTime time) async {
+    time.validate();
+    await db.customStatement(
+      "UPDATE workouts SET status='completed', started_at=?, finished_at=?, "
+      'duration_seconds=?, time_source=?, training_date=COALESCE(?,training_date) WHERE id=?',
+      [
+        time.start?.toUtc().toIso8601String(),
+        time.end?.toUtc().toIso8601String(),
+        time.seconds,
+        time.seconds == null ? null : time.source,
+        time.start == null ? null : localDate(time.start!.toLocal()),
+        workout,
+      ],
+    );
+  }
 
   Future<RowData?> lastAction(
     String workout,

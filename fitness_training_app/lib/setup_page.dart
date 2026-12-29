@@ -42,6 +42,7 @@ class _SetupPageState extends State<SetupPage> {
   String? originalPart;
   var source = 'manual';
   var date = DateTime.now();
+  String? timedDate;
   var compound = false;
   var saving = false;
 
@@ -74,6 +75,7 @@ class _SetupPageState extends State<SetupPage> {
       if (!mounted) return (parts: parts, existing: existing);
       part = originalPart = workout.str('body_part_id');
       date = DateTime.parse(workout.str('training_date'));
+      if (workout['started_at'] != null) timedDate = localDate(date);
       name.text = workout.str('title');
       source = 'keep';
       sources = getSources(part!);
@@ -111,6 +113,17 @@ class _SetupPageState extends State<SetupPage> {
           final sourceId = key.length == 2 ? key[1] : null;
           if (editing) {
             id = widget.workoutId!;
+            if (timedDate != null && timedDate != localDate(date)) {
+              if (!mounted ||
+                  !await confirmAction(
+                    context,
+                    '改为手动补录？',
+                    '修改训练日期会取消本场自动计时。训练内容保留，完成时可手动填写时长。',
+                    action: '修改日期',
+                  )) {
+                return;
+              }
+            }
             final replace = source != 'keep';
             if (replace &&
                 (await store.cards(TrainingMode.workout, id)).isNotEmpty) {
@@ -236,6 +249,8 @@ class _SetupPageState extends State<SetupPage> {
                   icon: const Icon(Icons.calendar_today_outlined),
                   label: Text(localDate(date)),
                 ),
+                if (!editing && localDate(date) != localDate(DateTime.now()))
+                  const Text('非当天训练不自动计时，完成时可手动填写时长。'),
                 const SizedBox(height: 16),
               ],
               TextField(

@@ -13,6 +13,7 @@ import 'setup_page.dart';
 import 'training_page.dart';
 import 'training_store.dart';
 import 'ui_common.dart';
+import 'workout_time.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -320,7 +321,7 @@ class _HomePageState extends State<HomePage> {
         HistoryPage(
           store: store,
           workouts: history,
-          onDeleted: () => setState(refresh),
+          onChanged: () => setState(refresh),
         ),
         AsyncContent(operations, actions),
       ],
@@ -392,6 +393,26 @@ class _HomePageState extends State<HomePage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 22),
       children: [
+        FutureBuilder(
+          future: operations,
+          builder: (context, snapshot) {
+            final active = snapshot.data?.drafts
+                .where((row) => row['started_at'] != null)
+                .firstOrNull;
+            if (active == null) return const SizedBox.shrink();
+            final start = WorkoutTime.readTime(active, 'started_at')!;
+            return Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.timer_outlined),
+                title: Text('训练中 · ${active.str('title')}'),
+                subtitle: Text('${localDate(start)} ${clockText(start)} 开始'),
+                trailing: WorkoutTimer(start),
+                onTap: () => openTraining(TrainingMode.workout, active.str('id')),
+              ),
+            );
+          },
+        ),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -580,7 +601,9 @@ class _HomePageState extends State<HomePage> {
                   subtitle: Text(
                     '${draft.str('part')} · ${draft.str('training_date')}',
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: draft['started_at'] == null
+                      ? const Icon(Icons.chevron_right)
+                      : WorkoutTimer(WorkoutTime.readTime(draft, 'started_at')!),
                   onTap: () =>
                       openTraining(TrainingMode.workout, draft.str('id')),
                 ),

@@ -4,6 +4,7 @@ import 'database.dart';
 import 'report.dart';
 import 'training_store.dart';
 import 'ui_common.dart';
+import 'workout_time.dart';
 
 enum HistoryView { list, calendar }
 
@@ -12,12 +13,12 @@ class HistoryPage extends StatefulWidget {
     super.key,
     required this.store,
     required this.workouts,
-    required this.onDeleted,
+    required this.onChanged,
   });
 
   final TrainingStore store;
   final Future<List<RowData>> workouts;
-  final VoidCallback onDeleted;
+  final VoidCallback onChanged;
 
   @override
   State<HistoryPage> createState() => _HistoryPageState();
@@ -45,11 +46,14 @@ class _HistoryPageState extends State<HistoryPage> {
     final deleted = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            _HistoryDetailPage(store: widget.store, workout: workout),
+        builder: (_) => _HistoryDetailPage(
+          store: widget.store,
+          workout: workout,
+          onEdited: widget.onChanged,
+        ),
       ),
     );
-    if (mounted && deleted == true) widget.onDeleted();
+    if (mounted && deleted == true) widget.onChanged();
   }
 
   @override
@@ -145,12 +149,14 @@ class _HistoryPageState extends State<HistoryPage> {
             itemBuilder: (context, index) {
               final workout = visible[index];
               final date = workout.optionalText('training_date') ?? '日期缺失';
+              final seconds = workout.optionalInt('duration_seconds');
               return Card(
                 key: ValueKey(workout.str('id')),
                 child: ListTile(
                   title: Text(workout.str('title')),
                   subtitle: Text(
-                    '$date · ${workout.str('part')} · ${workout.number('exercise_count')} 个动作',
+                    '$date · ${workout.str('part')} · ${workout.number('exercise_count')} 个动作'
+                    '${seconds == null ? '' : ' · ${elapsedText(seconds)}'}',
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => open(workout),
@@ -285,9 +291,14 @@ class _HistoryPageState extends State<HistoryPage> {
 }
 
 class _HistoryDetailPage extends StatefulWidget {
-  const _HistoryDetailPage({required this.store, required this.workout});
+  const _HistoryDetailPage({
+    required this.store,
+    required this.workout,
+    required this.onEdited,
+  });
   final TrainingStore store;
   final RowData workout;
+  final VoidCallback onEdited;
 
   @override
   State<_HistoryDetailPage> createState() => _HistoryDetailPageState();
@@ -298,6 +309,31 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
     widget.workout.str('id'),
   );
   bool deleting = false;
+  bool saving = false;
+  late WorkoutTime time = WorkoutTime.fromRow(widget.workout);
+  late String? date = widget.workout.optionalText('training_date');
+
+  Future<void> editTime() async {
+    final result = await showDialog<WorkoutTime>(
+      context: context,
+      builder: (_) => WorkoutTimeDialog(initial: time, date: date),
+    );
+    if (!mounted || result == null) return;
+    setState(() => saving = true);
+    try {
+      await widget.store.editCompletedTime(widget.workout.str('id'), result);
+      if (!mounted) return;
+      setState(() {
+        time = result;
+        if (result.start != null) date = localDate(result.start!);
+      });
+      widget.onEdited();
+    } catch (error) {
+      if (mounted) showError(context, error);
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
 
   Future<void> delete() async {
     final title = widget.workout.str('title');
@@ -327,7 +363,7 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
     final workout = widget.workout;
     final typography = Theme.of(context).textTheme;
     return PopScope(
-      canPop: !deleting,
+      canPop: !deleting && !saving,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('训练详情'),
@@ -335,7 +371,7 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
             IconButton(
               tooltip: '删除训练记录',
               icon: const Icon(Icons.delete_outline),
-              onPressed: deleting ? null : delete,
+              onPressed: deleting || saving ? null : delete,
             ),
           ],
         ),
@@ -347,7 +383,22 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
               Text(workout.str('title'), style: typography.headlineSmall),
               const SizedBox(height: 4),
               Text(
-                '${workout.optionalText('training_date') ?? '日期缺失'} · ${workout.str('part')} · ${cards.length} 个动作',
+                '${date ?? '日期缺失'} · ${workout.str('part')} · ${cards.length} 个动作',
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  '训练时长  ${time.seconds == null ? '未记录' : elapsedText(time.seconds!)}',
+                ),
+                subtitle: time.start == null
+                    ? null
+                    : Text(
+                        '${clockText(time.start!)} → '
+                        '${localDate(time.end!) == date ? '' : '${localDate(time.end!)} '}'
+                        '${clockText(time.end!)}',
+                      ),
+                trailing: const Icon(Icons.edit_outlined),
+                onTap: deleting || saving ? null : editTime,
               ),
               const SizedBox(height: 12),
               if (cards.isEmpty) const Text('这场训练没有动作记录。'),

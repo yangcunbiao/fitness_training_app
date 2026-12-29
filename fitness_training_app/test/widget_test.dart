@@ -179,14 +179,16 @@ void main() {
     final firstStore = TrainingStore(first);
     late String groupId;
     late String cardId;
+    late String startedAt;
     try {
       await firstStore.seed(seed);
       final part = (await firstStore.parts()).first.str('id');
       final workout = await firstStore.createWorkout(
         part,
         '胸部草稿',
-        '2026-11-30',
+        localDate(DateTime.now()),
       );
+      startedAt = (await firstStore.drafts()).single.str('started_at');
       cardId = await firstStore.addCard(TrainingMode.workout, workout, 'ex-1');
       groupId = (await firstStore.groups(
         TrainingMode.workout,
@@ -200,7 +202,10 @@ void main() {
     try {
       final secondStore = TrainingStore(second);
       await secondStore.seed(seed);
-      expect((await secondStore.drafts()).single['title'], '胸部草稿');
+      final draft = (await secondStore.drafts()).single;
+      expect(draft['title'], '胸部草稿');
+      expect(draft['started_at'], startedAt);
+      expect(await secondStore.lastEntryTime(draft.str('id')), isNotNull);
       final group = (await secondStore.groups(
         TrainingMode.workout,
         cardId,

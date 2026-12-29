@@ -5,6 +5,7 @@ import 'detail_page.dart';
 import 'setup_page.dart';
 import 'training_store.dart';
 import 'ui_common.dart';
+import 'workout_time.dart';
 
 class TrainingPage extends StatefulWidget {
   const TrainingPage({
@@ -63,21 +64,33 @@ class _TrainingPageState extends State<TrainingPage> {
     if (chosen != null) await store.addCard(mode, widget.id, chosen);
   }
 
-  Future<void> finish(List<RowData> cards) async {
+  Future<void> finish(RowData session, List<RowData> cards) async {
     if (cards.isEmpty) throw const FormatException('请先添加动作');
     if (mode.isWorkout) {
+      final now = DateTime.now();
+      final start = WorkoutTime.readTime(session, 'started_at');
+      final last = start == null ? null : await store.lastEntryTime(widget.id);
       final pending = await store.pendingCount(widget.id);
+      final confirmed = cards.fold<int>(
+        0,
+        (total, card) => total + card.number('confirmed_count'),
+      );
       if (!mounted) return;
-      if (pending > 0 &&
-          !await confirmAction(
-            context,
-            '还有 $pending 组待确认',
-            '待确认组会保留在明细中，但不计入训练成绩。',
-            action: '完成训练',
-          )) {
-        return;
-      }
-      await store.finish(widget.id);
+      final time = await showDialog<WorkoutTime>(
+        context: context,
+        builder: (_) => WorkoutTimeDialog(
+          initial: start == null
+              ? const WorkoutTime()
+              : WorkoutTime(start: start, end: now, source: 'auto'),
+          date: session.optionalText('training_date'),
+          lastEntry: last,
+          summary:
+              '训练部位：${session.str('part')} · 已确认 $confirmed 组'
+              '${pending > 0 ? '\n还有 $pending 组待确认，保留明细但不计入成绩。' : ''}',
+        ),
+      );
+      if (time == null || !mounted) return;
+      await store.finish(widget.id, time: time);
     } else {
       await store.validateTemplate(widget.id);
     }
@@ -120,10 +133,12 @@ class _TrainingPageState extends State<TrainingPage> {
   Widget build(BuildContext context) => AsyncContent(data, (value) {
     final title = value.session.str(mode.isWorkout ? 'title' : 'name');
     final part = value.session.str('body_part_id');
+    final start = WorkoutTime.readTime(value.session, 'started_at');
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
         actions: [
+          if (start != null) WorkoutTimer(start),
           if (mode.isWorkout)
             IconButton(
               tooltip: '调整训练日期、部位或来源',
@@ -166,6 +181,23 @@ class _TrainingPageState extends State<TrainingPage> {
                 child: Text('添加第一个动作开始配置训练。'),
               ),
             ),
+          if (value.cards.isEmpty && start != null)
+            TextButton(
+              onPressed: busy
+                  ? null
+                  : () => edit(() async {
+                      if (await confirmAction(
+                        context,
+                        '取消本场计时？',
+                        '保留空白草稿，之后可手动填写时长。',
+                        action: '取消计时',
+                      )) {
+                        await store.cancelEmptyTimer(widget.id);
+                        if (mounted) Navigator.pop(context);
+                      }
+                    }),
+              child: const Text('取消计时并保留草稿'),
+            ),
           for (final (index, card) in value.cards.indexed)
             Card(
               child: ListTile(
@@ -191,6 +223,7 @@ class _TrainingPageState extends State<TrainingPage> {
                               card: card,
                               part: part,
                               parentId: widget.id,
+                              startedAt: start,
                             ),
                           ),
                         );
@@ -249,7 +282,9 @@ class _TrainingPageState extends State<TrainingPage> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: FilledButton(
-            onPressed: busy ? null : () => edit(() => finish(value.cards)),
+            onPressed: busy
+                ? null
+                : () => edit(() => finish(value.session, value.cards)),
             child: Text(mode.isWorkout ? '完成训练' : '保存模板'),
           ),
         ),

@@ -13,7 +13,7 @@ class TrainingDatabase extends GeneratedDatabase {
       TrainingDatabase(NativeDatabase.createInBackground(File(path)));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
 
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => const [];
@@ -27,9 +27,49 @@ class TrainingDatabase extends GeneratedDatabase {
       for (final statement in _schema) {
         await customStatement(statement);
       }
+      await _addTimestamps();
     },
+    onUpgrade: (_, from, to) => transaction(() async {
+      if (from < 2) {
+        for (final statement in _timingSchema) {
+          await customStatement(statement);
+        }
+      }
+      if (from < 3) await _addTimestamps();
+    }),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
+
+  Future<void> _addTimestamps() async {
+    const now = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')";
+    for (final table in _businessTables) {
+      // 旧库没有可靠的历史时间，新增列保持为空，不做全表回填。
+      if (table != 'workouts') {
+        await customStatement('ALTER TABLE $table ADD COLUMN created_at TEXT');
+      }
+      await customStatement('ALTER TABLE $table ADD COLUMN updated_at TEXT');
+      await customStatement('''
+CREATE TRIGGER ${table}_timestamps_insert AFTER INSERT ON $table
+BEGIN
+  UPDATE $table SET created_at=COALESCE(NEW.created_at, $now),
+                    updated_at=COALESCE(NEW.created_at, $now)
+  WHERE rowid=NEW.rowid;
+END''');
+      // 只监听业务列，避免触发器自身的时间写入递归触发，也兼容联合主键。
+      final columns = await rows('PRAGMA table_info($table)');
+      final changes = columns
+          .map((column) => column['name'])
+          .where((name) => name != 'created_at' && name != 'updated_at')
+          .map((name) => 'OLD."$name" IS NOT NEW."$name"')
+          .join(' OR ');
+      await customStatement('''
+CREATE TRIGGER ${table}_timestamps_update AFTER UPDATE ON $table
+WHEN $changes
+BEGIN
+  UPDATE $table SET updated_at=$now WHERE rowid=NEW.rowid;
+END''');
+    }
+  }
 
   Future<List<RowData>> rows(String sql, [List<Object> args = const []]) async {
     final result = await customSelect(
@@ -50,6 +90,31 @@ class TrainingDatabase extends GeneratedDatabase {
 
   static String id() => const Uuid().v4();
 }
+
+// seed_versions 仅记录初始化版本，不属于业务表。
+const _businessTables = [
+  'body_parts',
+  'exercises',
+  'weight_types',
+  'set_types',
+  'training_templates',
+  'template_exercises',
+  'template_sets',
+  'template_set_slots',
+  'workouts',
+  'workout_exercises',
+  'workout_sets',
+  'workout_set_entries',
+];
+
+// 旧版的创建、提交时间不等于实际训练时间，不回填。
+const _timingSchema = [
+  'ALTER TABLE workouts ADD COLUMN started_at TEXT',
+  'ALTER TABLE workouts ADD COLUMN duration_seconds INTEGER',
+  'ALTER TABLE workouts ADD COLUMN time_source TEXT',
+  'ALTER TABLE workout_set_entries ADD COLUMN recorded_at TEXT',
+  "CREATE UNIQUE INDEX workout_running ON workouts(status) WHERE status='draft' AND started_at IS NOT NULL",
+];
 
 const _schema = [
   'CREATE TABLE body_parts (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL UNIQUE)',
@@ -119,4 +184,5 @@ const _schema = [
   'CREATE INDEX template_card_weight ON template_exercises(weight_type_id)',
   'CREATE INDEX template_group_type ON template_sets(set_type_id)',
   'CREATE INDEX template_slot_exercise ON template_set_slots(exercise_id)',
+  ..._timingSchema,
 ];

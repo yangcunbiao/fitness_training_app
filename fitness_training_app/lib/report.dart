@@ -207,6 +207,10 @@ class ReportData {
         'status',
         'source',
         'exercise_card_count',
+        'started_at',
+        'finished_at',
+        'duration_seconds',
+        'time_source',
       ],
       sessions.map(
         (row) => [
@@ -217,6 +221,10 @@ class ReportData {
           row['status'],
           row['source'],
           row['cards'],
+          row['started_at'],
+          row['started_at'] == null ? null : row['finished_at'],
+          row['duration_seconds'],
+          row['time_source'],
         ],
       ),
     );
@@ -298,6 +306,9 @@ class ReportData {
         ['calculable_pair_count', '具有可计算训练量的逐对记录数'],
         ['workout_id / card_id / set_id', '文本关联键。场次含多张卡片，卡片含多组，组含多对'],
         ['training_date', '本地日期 YYYY-MM-DD；无日期旧数据留空'],
+        ['started_at / finished_at', '实际开始、结束时间，UTC 时间戳；未记录留空'],
+        ['duration_seconds', '实际训练时长（秒），含组间休息；空值不参与时长统计'],
+        ['time_source', 'auto 自动计时；last_entry 最后一次录入；manual 手动填写或修正'],
         [
           'title / status / source',
           '场次标题、状态和来源。来源为 manual、template、workout 或 import',
