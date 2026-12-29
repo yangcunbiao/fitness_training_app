@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:excel/excel.dart';
 
+import 'body_store.dart';
 import 'database.dart';
 import 'training_store.dart';
 
@@ -9,7 +10,9 @@ class Reports {
   Reports(this.db);
   final TrainingDatabase db;
 
-  Future<ReportData> load() => db.transaction(() async {
+  Future<ReportData> load({
+    bool includeBody = true,
+  }) => db.transaction(() async {
     final sessions = await db.rows(
       'SELECT w.*, p.name AS part, '
       '(SELECT COUNT(*) FROM workout_exercises x WHERE x.workout_id=w.id) AS cards '
@@ -33,7 +36,12 @@ JOIN workouts w ON w.id=x.workout_id
 WHERE w.status='completed'
 ORDER BY w.training_date, w.finished_at, w.rowid, x.position, g.set_no, e.slot_no
 ''');
-    return ReportData(sessions, cards, entries);
+    return ReportData(
+      sessions,
+      cards,
+      entries,
+      measurements: includeBody ? await BodyStore(db).history() : const [],
+    );
   });
 }
 
@@ -45,9 +53,14 @@ class PartSummary {
 }
 
 class ReportData {
-  ReportData(this.sessions, this.cards, this.entries);
+  ReportData(
+    this.sessions,
+    this.cards,
+    this.entries, {
+    this.measurements = const [],
+  });
 
-  final List<RowData> sessions, cards, entries;
+  final List<RowData> sessions, cards, entries, measurements;
 
   static bool eligible(RowData row) =>
       row.str('group_status') != 'pending' &&
@@ -83,6 +96,10 @@ class ReportData {
       matching,
       cards.where((row) => ids.contains(row.str('workout_id'))).toList(),
       entries.where((row) => ids.contains(row.str('workout_id'))).toList(),
+      measurements: measurements.where((row) {
+        final date = row.str('measurement_date');
+        return date.compareTo(first) >= 0 && date.compareTo(last) <= 0;
+      }).toList(),
     );
   }
 
@@ -297,6 +314,21 @@ class ReportData {
       ),
     );
     sheet(
+      '身体数据',
+      [
+        'measurement_date',
+        for (final metric in BodyMetric.values) metric.exportName,
+        'remark',
+      ],
+      measurements.reversed.map(
+        (row) => [
+          row['measurement_date'],
+          for (final metric in BodyMetric.values) metric.read(row),
+          row['remark'],
+        ],
+      ),
+    );
+    sheet(
       '字段说明',
       ['field', 'definition'],
       const [
@@ -323,6 +355,13 @@ class ReportData {
         ['volume_kg_reps', '有效组内总重 kg × 次数；待确认、纯自重和缺失数据留空'],
         ['result_status / note', '结果完整度和原始逐对备注，例如力竭未记次数'],
         ['reflection / import_note', '本场动作心得和历史导入备注'],
+        ['measurement_date / remark', '测量日期和备注，每日一条，与训练场次无关'],
+        ['weight_kg / body_fat_percent', '体重（kg）和体脂率（16.5 表示 16.5%）'],
+        [
+          'chest_cm / waist_cm / hip_cm / arm_cm / thigh_cm / calf_cm',
+          '胸、腰、臀、臂、大腿、小腿围度（cm）',
+        ],
+        ['fat_mass_kg / lean_mass_kg', '仅由同日体重和体脂率计算脂肪重量和去脂体重（kg）'],
         ['AI 分析', '按实际动作 ID 比较，按组 ID 去重，不填补缺失值，不把待确认重量纳入训练量'],
       ],
     );

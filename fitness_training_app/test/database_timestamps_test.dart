@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:drift/native.dart';
+import 'package:fitness_training_app/body_store.dart';
 import 'package:fitness_training_app/database.dart';
 import 'package:fitness_training_app/training_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,11 +23,14 @@ void main() {
   test('所有业务表的新记录均带 UTC 创建和更新时间', () async {
     final template = await store.createTemplate(part, '时间戳测试');
     await store.addCard(TrainingMode.template, template, 'ex-24');
+    final body = BodyStore(db);
+    await body.saveHeight('175.5');
+    await body.save('2025-01-01', {BodyMetric.weight: '70'});
     final tables = await db.rows(
       "SELECT name FROM sqlite_master WHERE type='table' "
       "AND name NOT LIKE 'sqlite_%' AND name <> 'seed_versions'",
     );
-    expect(tables, hasLength(12));
+    expect(tables, hasLength(14));
     for (final table in tables) {
       final name = table.str('name');
       final row = await db.one(

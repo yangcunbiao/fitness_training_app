@@ -13,7 +13,7 @@ class TrainingDatabase extends GeneratedDatabase {
       TrainingDatabase(NativeDatabase.createInBackground(File(path)));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => const [];
@@ -27,7 +27,8 @@ class TrainingDatabase extends GeneratedDatabase {
       for (final statement in _schema) {
         await customStatement(statement);
       }
-      await _addTimestamps();
+      await _addTimestamps(_businessTables);
+      await _createBodyTables();
     },
     onUpgrade: (_, from, to) => transaction(() async {
       if (from < 2) {
@@ -35,14 +36,22 @@ class TrainingDatabase extends GeneratedDatabase {
           await customStatement(statement);
         }
       }
-      if (from < 3) await _addTimestamps();
+      if (from < 3) await _addTimestamps(_businessTables);
+      if (from < 4) await _createBodyTables();
     }),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
 
-  Future<void> _addTimestamps() async {
+  Future<void> _createBodyTables() async {
+    for (final statement in _bodySchema) {
+      await customStatement(statement);
+    }
+    await _addTimestamps(const ['personal_profile', 'body_measurements']);
+  }
+
+  Future<void> _addTimestamps(List<String> tables) async {
     const now = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')";
-    for (final table in _businessTables) {
+    for (final table in tables) {
       // 旧库没有可靠的历史时间，新增列保持为空，不做全表回填。
       if (table != 'workouts') {
         await customStatement('ALTER TABLE $table ADD COLUMN created_at TEXT');
@@ -185,4 +194,22 @@ const _schema = [
   'CREATE INDEX template_group_type ON template_sets(set_type_id)',
   'CREATE INDEX template_slot_exercise ON template_set_slots(exercise_id)',
   ..._timingSchema,
+];
+
+// 身高属于单人的基础资料，不随每日测量记录复制。体脂率以 0.01 个百分点为单位。
+const _bodySchema = [
+  '''CREATE TABLE personal_profile (
+    id INTEGER PRIMARY KEY CHECK(id=1),
+    height_mm INTEGER NOT NULL CHECK(height_mm>0))''',
+  '''CREATE TABLE body_measurements (
+    id TEXT PRIMARY KEY NOT NULL, measurement_date TEXT NOT NULL UNIQUE,
+    weight_g INTEGER CHECK(weight_g>0),
+    body_fat_rate INTEGER CHECK(body_fat_rate BETWEEN 0 AND 10000),
+    chest_mm INTEGER CHECK(chest_mm>0), waist_mm INTEGER CHECK(waist_mm>0),
+    hip_mm INTEGER CHECK(hip_mm>0), arm_mm INTEGER CHECK(arm_mm>0),
+    thigh_mm INTEGER CHECK(thigh_mm>0), calf_mm INTEGER CHECK(calf_mm>0),
+    remark TEXT NOT NULL DEFAULT '',
+    CHECK(COALESCE(weight_g,body_fat_rate,chest_mm,waist_mm,hip_mm,arm_mm,thigh_mm,calf_mm) IS NOT NULL))''',
+  'CREATE INDEX body_latest_weight ON body_measurements(measurement_date) WHERE weight_g IS NOT NULL',
+  'CREATE INDEX body_latest_fat ON body_measurements(measurement_date) WHERE body_fat_rate IS NOT NULL',
 ];

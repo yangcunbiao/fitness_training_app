@@ -134,7 +134,7 @@ void main() {
     final book = Excel.decodeBytes(Uint8List.fromList(saved));
     expect(
       book.tables.keys,
-      unorderedEquals(['部位汇总', '训练场次', '逐对明细', '动作与心得', '字段说明']),
+      unorderedEquals(['部位汇总', '训练场次', '逐对明细', '动作与心得', '身体数据', '字段说明']),
     );
     expect(
       book['动作与心得'].cell(CellIndex.indexByString('E2')).value,

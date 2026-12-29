@@ -6,6 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'body_entry_page.dart';
+import 'body_page.dart';
+import 'body_store.dart';
 import 'database.dart';
 import 'history_page.dart';
 import 'report.dart';
@@ -147,6 +150,8 @@ class _HomePageState extends State<HomePage> {
   int? days = 28;
   String? tracked;
   bool exporting = false;
+  late final BodyStore bodyStore = BodyStore(store.db);
+  late Future<BodySummary> bodySummary;
   late Future<ReportData> report;
   late Future<List<RowData>> history;
   late Future<({List<RowData> drafts, List<RowData> templates})> operations;
@@ -155,11 +160,12 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
+    bodySummary = bodyStore.latest();
     refresh();
   }
 
   void refresh() {
-    report = Reports(store.db).load();
+    report = Reports(store.db).load(includeBody: false);
     history = store.completedWorkouts();
     operations = loadOperations();
   }
@@ -210,6 +216,24 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  Future<void> openBody({bool entry = false}) async {
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => entry
+            ? BodyEntryPage(store: bodyStore)
+            : BodyPage(store: bodyStore),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => bodySummary = bodyStore.latest());
+    if (saved == true) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('身体数据已保存')),
+      );
+    }
+  }
+
   Future<void> export(BuildContext anchor) async {
     final action = await showModalBottomSheet<String>(
       context: context,
@@ -218,6 +242,10 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Text('导出包含全部已完成训练及身体测量记录（含备注）。'),
+            ),
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('保存 Excel 文件'),
@@ -460,6 +488,10 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         const SizedBox(height: 6),
+        AsyncContent(
+          bodySummary,
+          (data) => BodySummaryCard(data: data, open: () => openBody()),
+        ),
         panel('部位分布', [
           if (parts.isEmpty) const Text('这段时间还没有已完成的训练。'),
           for (final part in parts.entries)
@@ -577,6 +609,14 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           const SizedBox(height: 10),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.monitor_weight_outlined),
+              title: const Text('记录身体数据'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openBody(entry: true),
+            ),
+          ),
           for (final (kind, icon) in const [
             (SetupKind.exercise, Icons.fitness_center),
             (SetupKind.group, Icons.layers_outlined),
