@@ -1,0 +1,3218 @@
+{
+  "catalog": [
+    {
+      "id": "ex-1",
+      "name": "上斜哑铃卧推",
+      "part": "胸"
+    },
+    {
+      "id": "ex-2",
+      "name": "下斜卧推",
+      "part": "胸"
+    },
+    {
+      "id": "ex-3",
+      "name": "平板卧推",
+      "part": "胸"
+    },
+    {
+      "id": "ex-4",
+      "name": "蝴蝶机夹胸",
+      "part": "胸"
+    },
+    {
+      "id": "ex-5",
+      "name": "对握推胸",
+      "part": "胸"
+    },
+    {
+      "id": "ex-6",
+      "name": "卷腹",
+      "part": "胸"
+    },
+    {
+      "id": "ex-7",
+      "name": "引体向上",
+      "part": "背"
+    },
+    {
+      "id": "ex-8",
+      "name": "T杆划船",
+      "part": "背"
+    },
+    {
+      "id": "ex-9",
+      "name": "单边绳索下拉",
+      "part": "背"
+    },
+    {
+      "id": "ex-10",
+      "name": "半程硬拉",
+      "part": "背"
+    },
+    {
+      "id": "ex-11",
+      "name": "单边俯身哑铃划船",
+      "part": "背"
+    },
+    {
+      "id": "ex-12",
+      "name": "扭泰克对握下拉",
+      "part": "背"
+    },
+    {
+      "id": "ex-13",
+      "name": "高位下拉",
+      "part": "背"
+    },
+    {
+      "id": "ex-14",
+      "name": "史密斯推肩",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-15",
+      "name": "侧平举",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-16",
+      "name": "杠铃提拉",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-17",
+      "name": "哑铃提拉",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-18",
+      "name": "飞鸟",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-19",
+      "name": "前平举",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-20",
+      "name": "斜前推",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-21",
+      "name": "坐姿拉后束",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-22",
+      "name": "哑铃耸肩",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-23",
+      "name": "卷腹",
+      "part": "肩膀"
+    },
+    {
+      "id": "ex-24",
+      "name": "上斜凳碎颅者",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-25",
+      "name": "窄距卧推",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-26",
+      "name": "俯身绳索前拉",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-27",
+      "name": "直臂下压",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-28",
+      "name": "短杠铃蜘蛛弯举",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-29",
+      "name": "正握弯举",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-30",
+      "name": "上斜凳仰卧弯举",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-31",
+      "name": "绳索弯举（肱肌）",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-32",
+      "name": "坐姿龙门架二头弯举",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-33",
+      "name": "卷腹",
+      "part": "手臂"
+    },
+    {
+      "id": "ex-34",
+      "name": "单边保加利亚蹲",
+      "part": "腿后侧"
+    },
+    {
+      "id": "ex-35",
+      "name": "哑铃硬拉",
+      "part": "腿后侧"
+    },
+    {
+      "id": "ex-36",
+      "name": "腿弯举",
+      "part": "腿后侧"
+    },
+    {
+      "id": "ex-37",
+      "name": "腿屈伸",
+      "part": "腿后侧"
+    },
+    {
+      "id": "ex-38",
+      "name": "臀桥",
+      "part": "腿后侧"
+    },
+    {
+      "id": "ex-39",
+      "name": "内收",
+      "part": "腿后侧"
+    },
+    {
+      "id": "ex-40",
+      "name": "哈克深蹲",
+      "part": "腿前侧"
+    },
+    {
+      "id": "ex-41",
+      "name": "挂片腿屈伸",
+      "part": "腿前侧"
+    },
+    {
+      "id": "ex-42",
+      "name": "倒蹬",
+      "part": "腿前侧"
+    },
+    {
+      "id": "ex-43",
+      "name": "腿弯举",
+      "part": "腿前侧"
+    },
+    {
+      "id": "ex-44",
+      "name": "内收",
+      "part": "腿前侧"
+    },
+    {
+      "id": "ex-45",
+      "name": "外扩",
+      "part": "腿前侧"
+    }
+  ],
+  "history": [
+    {
+      "id": "C01-01",
+      "part": "胸",
+      "title": "胸 · 历史训练",
+      "date": "",
+      "items": [
+        {
+          "id": "hist-C01-01-1",
+          "actionId": "ex-1",
+          "partnerIds": [],
+          "weightType": "side",
+          "sourceScope": "单只哑铃",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 6,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "40 kg 为单只哑铃，辅助半次不计"
+        },
+        {
+          "id": "hist-C01-01-2",
+          "actionId": "ex-2",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 100,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 100,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 100,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 100,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 60,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 30,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-01-3",
+          "actionId": "ex-3",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "连续降重",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 5,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 60,
+                  "reps": 5,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 40,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-01-4",
+          "actionId": "ex-4",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 15,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "二重量递减组",
+                "count": 2
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 13,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 35,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认。原注：全部带到16"
+        },
+        {
+          "id": "hist-C01-01-5",
+          "actionId": "ex-5",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 70,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 70,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 70,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 70,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-01-6",
+          "actionId": "ex-6",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "自重",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "C01-02",
+      "part": "背",
+      "title": "背 · 历史训练",
+      "date": "",
+      "items": [
+        {
+          "id": "hist-C01-02-1",
+          "actionId": "ex-7",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "自重／额外负重",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 8,
+                  "note": "自重组，额外负重为 0",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 30,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 30,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 30,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        {
+          "id": "hist-C01-02-2",
+          "actionId": "ex-8",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 13,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 20,
+                  "reps": 13,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 10,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-02-3",
+          "actionId": "ex-9",
+          "partnerIds": [],
+          "weightType": "side",
+          "sourceScope": "每侧",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 65,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 65,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原文只记了2组"
+        },
+        {
+          "id": "hist-C01-02-4",
+          "actionId": "ex-10",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 6,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认。原文只记了3组"
+        },
+        {
+          "id": "hist-C01-02-5",
+          "actionId": "ex-11",
+          "partnerIds": [],
+          "weightType": "side",
+          "sourceScope": "每侧",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 30,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 30,
+                  "reps": 18,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 30,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        {
+          "id": "hist-C01-02-6",
+          "actionId": "ex-12",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 90,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 90,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 90,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 90,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 70,
+                  "reps": 6,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 50,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-02-7",
+          "actionId": "ex-13",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 85,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 85,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 85,
+                  "reps": 7,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        }
+      ]
+    },
+    {
+      "id": "C01-03",
+      "part": "肩膀",
+      "title": "肩膀 · 历史训练",
+      "date": "",
+      "items": [
+        {
+          "id": "hist-C01-03-1",
+          "actionId": "ex-14",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "总重",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 30,
+                  "reps": 6,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 20,
+                  "reps": 6,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "辅助半次不计"
+        },
+        {
+          "id": "hist-C01-03-2",
+          "actionId": "ex-15",
+          "partnerIds": [
+            "ex-16"
+          ],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 15,
+                  "reps": 26,
+                  "note": "",
+                  "label": "侧平举",
+                  "exerciseId": "ex-15"
+                },
+                {
+                  "weight": 30,
+                  "reps": 20,
+                  "note": "",
+                  "label": "杠铃提拉",
+                  "exerciseId": "ex-16"
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 15,
+                  "reps": 24,
+                  "note": "",
+                  "label": "侧平举",
+                  "exerciseId": "ex-15"
+                },
+                {
+                  "weight": 30,
+                  "reps": 22,
+                  "note": "",
+                  "label": "杠铃提拉",
+                  "exerciseId": "ex-16"
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 15,
+                  "reps": 21,
+                  "note": "",
+                  "label": "侧平举",
+                  "exerciseId": "ex-15"
+                },
+                {
+                  "weight": 30,
+                  "reps": 20,
+                  "note": "",
+                  "label": "杠铃提拉",
+                  "exerciseId": "ex-16"
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-03-3",
+          "actionId": "ex-17",
+          "partnerIds": [
+            "ex-18"
+          ],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": 18,
+                  "note": "",
+                  "label": "哑铃提拉",
+                  "exerciseId": "ex-17"
+                },
+                {
+                  "weight": 12.5,
+                  "reps": 16,
+                  "note": "",
+                  "label": "飞鸟",
+                  "exerciseId": "ex-18"
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": 18,
+                  "note": "",
+                  "label": "哑铃提拉",
+                  "exerciseId": "ex-17"
+                },
+                {
+                  "weight": 12.5,
+                  "reps": 18,
+                  "note": "",
+                  "label": "飞鸟",
+                  "exerciseId": "ex-18"
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": 18,
+                  "note": "",
+                  "label": "哑铃提拉",
+                  "exerciseId": "ex-17"
+                },
+                {
+                  "weight": 12.5,
+                  "reps": 16,
+                  "note": "",
+                  "label": "飞鸟",
+                  "exerciseId": "ex-18"
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-03-4",
+          "actionId": "ex-19",
+          "partnerIds": [
+            "ex-20"
+          ],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 7.5,
+                  "reps": 13,
+                  "note": "",
+                  "label": "前平举",
+                  "exerciseId": "ex-19"
+                },
+                {
+                  "weight": 15,
+                  "reps": 24,
+                  "note": "",
+                  "label": "斜前推",
+                  "exerciseId": "ex-20"
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 7.5,
+                  "reps": 12,
+                  "note": "",
+                  "label": "前平举",
+                  "exerciseId": "ex-19"
+                },
+                {
+                  "weight": 15,
+                  "reps": 24,
+                  "note": "",
+                  "label": "斜前推",
+                  "exerciseId": "ex-20"
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 7.5,
+                  "reps": 12,
+                  "note": "",
+                  "label": "前平举",
+                  "exerciseId": "ex-19"
+                },
+                {
+                  "weight": 15,
+                  "reps": 24,
+                  "note": "",
+                  "label": "斜前推",
+                  "exerciseId": "ex-20"
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-03-5",
+          "actionId": "ex-21",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-03-6",
+          "actionId": "ex-22",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 5,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 20,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-03-7",
+          "actionId": "ex-23",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "自重",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "C01-04",
+      "part": "手臂",
+      "title": "手臂 · 历史训练",
+      "date": "",
+      "items": [
+        {
+          "id": "hist-C01-04-1",
+          "actionId": "ex-24",
+          "partnerIds": [
+            "ex-25"
+          ],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 12.5,
+                  "reps": 15,
+                  "note": "",
+                  "label": "上斜凳碎颅者",
+                  "exerciseId": "ex-24"
+                },
+                {
+                  "weight": 12.5,
+                  "reps": 14,
+                  "note": "",
+                  "label": "窄距卧推",
+                  "exerciseId": "ex-25"
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 12.5,
+                  "reps": 14,
+                  "note": "",
+                  "label": "上斜凳碎颅者",
+                  "exerciseId": "ex-24"
+                },
+                {
+                  "weight": 12.5,
+                  "reps": 22,
+                  "note": "",
+                  "label": "窄距卧推",
+                  "exerciseId": "ex-25"
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 12.5,
+                  "reps": 11,
+                  "note": "",
+                  "label": "上斜凳碎颅者",
+                  "exerciseId": "ex-24"
+                },
+                {
+                  "weight": 12.5,
+                  "reps": 18,
+                  "note": "",
+                  "label": "窄距卧推",
+                  "exerciseId": "ex-25"
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认。配对动作均为12.5kg"
+        },
+        {
+          "id": "hist-C01-04-2",
+          "actionId": "ex-26",
+          "partnerIds": [
+            "ex-27"
+          ],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 9,
+                  "note": "",
+                  "label": "俯身绳索前拉",
+                  "exerciseId": "ex-26"
+                },
+                {
+                  "weight": 60,
+                  "reps": 12,
+                  "note": "",
+                  "label": "直臂下压",
+                  "exerciseId": "ex-27"
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 9,
+                  "note": "",
+                  "label": "俯身绳索前拉",
+                  "exerciseId": "ex-26"
+                },
+                {
+                  "weight": 60,
+                  "reps": 12,
+                  "note": "",
+                  "label": "直臂下压",
+                  "exerciseId": "ex-27"
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 50,
+                  "reps": 9,
+                  "note": "",
+                  "label": "俯身绳索前拉",
+                  "exerciseId": "ex-26"
+                },
+                {
+                  "weight": 60,
+                  "reps": 12,
+                  "note": "",
+                  "label": "直臂下压",
+                  "exerciseId": "ex-27"
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-04-3",
+          "actionId": "ex-28",
+          "partnerIds": [
+            "ex-29"
+          ],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 25,
+                  "reps": 11,
+                  "note": "",
+                  "label": "短杠铃蜘蛛弯举",
+                  "exerciseId": "ex-28"
+                },
+                {
+                  "weight": 20,
+                  "reps": 14,
+                  "note": "",
+                  "label": "正握弯举",
+                  "exerciseId": "ex-29"
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 25,
+                  "reps": 11,
+                  "note": "",
+                  "label": "短杠铃蜘蛛弯举",
+                  "exerciseId": "ex-28"
+                },
+                {
+                  "weight": 20,
+                  "reps": 12,
+                  "note": "",
+                  "label": "正握弯举",
+                  "exerciseId": "ex-29"
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "复合组",
+                "count": 2,
+                "compound": true
+              },
+              "segments": [
+                {
+                  "weight": 25,
+                  "reps": 8,
+                  "note": "",
+                  "label": "短杠铃蜘蛛弯举",
+                  "exerciseId": "ex-28"
+                },
+                {
+                  "weight": 20,
+                  "reps": 12,
+                  "note": "",
+                  "label": "正握弯举",
+                  "exerciseId": "ex-29"
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-04-4",
+          "actionId": "ex-30",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 12.5,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 12.5,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 12.5,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认。原文只记了3组"
+        },
+        {
+          "id": "hist-C01-04-5",
+          "actionId": "ex-31",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 35,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 35,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 35,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 35,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 25,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 15,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-04-6",
+          "actionId": "ex-32",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 8,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认。超级顶峰收缩"
+        },
+        {
+          "id": "hist-C01-04-7",
+          "actionId": "ex-33",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "自重",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 0,
+                  "reps": 20,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "C01-05",
+      "part": "腿后侧",
+      "title": "腿后侧 · 历史训练",
+      "date": "",
+      "items": [
+        {
+          "id": "hist-C01-05-1",
+          "actionId": "ex-34",
+          "partnerIds": [],
+          "weightType": "side",
+          "sourceScope": "每侧",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 25,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 25,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 25,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        {
+          "id": "hist-C01-05-2",
+          "actionId": "ex-35",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 30,
+                  "reps": 11,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 35,
+                  "reps": 11,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 35,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 35,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-05-3",
+          "actionId": "ex-36",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 45,
+                  "reps": 9,
+                  "note": "开始抽筋",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 5,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 40,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 25,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 10,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-05-4",
+          "actionId": "ex-37",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 11,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认。原文只记了4组"
+        },
+        {
+          "id": "hist-C01-05-5",
+          "actionId": "ex-38",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 120,
+                  "reps": 9,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-05-6",
+          "actionId": "ex-39",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 105,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 105,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 90,
+                  "reps": 11,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 90,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        }
+      ]
+    },
+    {
+      "id": "C01-06",
+      "part": "腿前侧",
+      "title": "腿前侧 · 历史训练",
+      "date": "",
+      "items": [
+        {
+          "id": "hist-C01-06-1",
+          "actionId": "ex-40",
+          "partnerIds": [],
+          "weightType": "side",
+          "sourceScope": "每侧",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 85,
+                  "reps": 16,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 85,
+                  "reps": 14,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 85,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": 75,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 50,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": 35,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": ""
+        },
+        {
+          "id": "hist-C01-06-2",
+          "actionId": "ex-41",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 60,
+                  "reps": 13,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 60,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 60,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "五重量递减组",
+                "count": 5
+              },
+              "segments": [
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-06-3",
+          "actionId": "ex-42",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 130,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "递减组（段数未记）",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "递减段数量、重量和次数未记，此行为占位",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-06-4",
+          "actionId": "ex-43",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 70,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 70,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 70,
+                  "reps": 12,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "三重量递减组",
+                "count": 3
+              },
+              "segments": [
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                },
+                {
+                  "weight": "",
+                  "reps": "",
+                  "note": "该段重量和次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-06-5",
+          "actionId": "ex-44",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 4,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": 10,
+                  "note": "",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        },
+        {
+          "id": "hist-C01-06-6",
+          "actionId": "ex-45",
+          "partnerIds": [],
+          "weightType": "total",
+          "sourceScope": "待确认",
+          "groups": [
+            {
+              "no": 1,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 2,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            },
+            {
+              "no": 3,
+              "type": {
+                "name": "正常组",
+                "count": 1
+              },
+              "segments": [
+                {
+                  "weight": 80,
+                  "reps": "",
+                  "note": "力竭，次数未记",
+                  "label": "",
+                  "exerciseId": null
+                }
+              ]
+            }
+          ],
+          "note": "原重量口径待确认"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "胸",
+    "背",
+    "肩膀",
+    "手臂",
+    "腿后侧",
+    "腿前侧"
+  ]
+}

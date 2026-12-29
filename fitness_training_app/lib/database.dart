@@ -1,0 +1,122 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:uuid/uuid.dart';
+
+typedef RowData = Map<String, Object?>;
+
+class TrainingDatabase extends GeneratedDatabase {
+  TrainingDatabase(super.executor);
+
+  factory TrainingDatabase.onDisk(String path) =>
+      TrainingDatabase(NativeDatabase.createInBackground(File(path)));
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables => const [];
+
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => const [];
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (_) async {
+      for (final statement in _schema) {
+        await customStatement(statement);
+      }
+    },
+    beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
+  );
+
+  Future<List<RowData>> rows(String sql, [List<Object> args = const []]) async {
+    final result = await customSelect(
+      sql,
+      variables: [for (final arg in args) Variable<Object>(arg)],
+    ).get();
+    return result.map((row) => row.data).toList();
+  }
+
+  Future<RowData> one(String sql, [List<Object> args = const []]) async =>
+      (await rows(sql, args)).single;
+
+  Future<void> insert(String table, RowData values) => customStatement(
+    'INSERT INTO $table (${values.keys.join(', ')}) '
+    'VALUES (${List.filled(values.length, '?').join(', ')})',
+    values.values.toList(),
+  );
+
+  static String id() => const Uuid().v4();
+}
+
+const _schema = [
+  'CREATE TABLE body_parts (id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL UNIQUE)',
+  '''CREATE TABLE exercises (
+    id TEXT PRIMARY KEY NOT NULL, body_part_id TEXT NOT NULL REFERENCES body_parts(id),
+    name TEXT NOT NULL, UNIQUE(body_part_id, name))''',
+  '''CREATE TABLE weight_types (
+    id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL UNIQUE,
+    input_label TEXT NOT NULL, formula TEXT NOT NULL)''',
+  '''CREATE TABLE set_types (
+    id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL UNIQUE, pair_count INTEGER NOT NULL CHECK(pair_count > 0),
+    assign_exercise_per_slot INTEGER NOT NULL CHECK(assign_exercise_per_slot IN (0,1)
+      AND (assign_exercise_per_slot = 0 OR pair_count >= 2)))''',
+  '''CREATE TABLE training_templates (
+    id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, body_part_id TEXT NOT NULL REFERENCES body_parts(id),
+    UNIQUE(body_part_id,name))''',
+  '''CREATE TABLE template_exercises (
+    id TEXT PRIMARY KEY NOT NULL, template_id TEXT NOT NULL REFERENCES training_templates(id) ON DELETE CASCADE,
+    exercise_id TEXT NOT NULL REFERENCES exercises(id), weight_type_id TEXT NOT NULL REFERENCES weight_types(id),
+    position INTEGER NOT NULL, next_set_no INTEGER NOT NULL DEFAULT 1, UNIQUE(template_id,position))''',
+  '''CREATE TABLE template_sets (
+    id TEXT PRIMARY KEY NOT NULL, template_exercise_id TEXT NOT NULL REFERENCES template_exercises(id) ON DELETE CASCADE,
+    set_no INTEGER NOT NULL CHECK(set_no > 0), set_type_id TEXT NOT NULL REFERENCES set_types(id),
+    pair_count INTEGER NOT NULL CHECK(pair_count > 0), assign_exercise_per_slot INTEGER NOT NULL,
+    UNIQUE(template_exercise_id,set_no))''',
+  '''CREATE TABLE template_set_slots (
+    template_set_id TEXT NOT NULL REFERENCES template_sets(id) ON DELETE CASCADE,
+    slot_no INTEGER NOT NULL CHECK(slot_no > 0), exercise_id TEXT NOT NULL REFERENCES exercises(id),
+    PRIMARY KEY(template_set_id,slot_no))''',
+  '''CREATE TABLE workouts (
+    id TEXT PRIMARY KEY NOT NULL, training_date TEXT, title TEXT NOT NULL,
+    body_part_id TEXT NOT NULL REFERENCES body_parts(id), status TEXT NOT NULL CHECK(status IN ('draft','completed')),
+    source TEXT NOT NULL CHECK(source IN ('manual','template','workout','import')),
+    source_template_id TEXT REFERENCES training_templates(id), source_workout_id TEXT REFERENCES workouts(id),
+    created_at TEXT NOT NULL, finished_at TEXT,
+    CHECK(training_date IS NOT NULL OR source = 'import'))''',
+  '''CREATE TABLE workout_exercises (
+    id TEXT PRIMARY KEY NOT NULL, workout_id TEXT NOT NULL REFERENCES workouts(id) ON DELETE CASCADE,
+    exercise_id TEXT NOT NULL REFERENCES exercises(id), exercise_name_snapshot TEXT NOT NULL,
+    position INTEGER NOT NULL, next_set_no INTEGER NOT NULL DEFAULT 1,
+    reflection TEXT NOT NULL DEFAULT '' CHECK(length(reflection) <= 1000), import_note TEXT NOT NULL DEFAULT '',
+    weight_type_id TEXT NOT NULL REFERENCES weight_types(id), weight_type_name_snapshot TEXT NOT NULL,
+    weight_input_label_snapshot TEXT NOT NULL, weight_formula_snapshot TEXT NOT NULL,
+    UNIQUE(workout_id,position))''',
+  '''CREATE TABLE workout_sets (
+    id TEXT PRIMARY KEY NOT NULL, workout_exercise_id TEXT NOT NULL REFERENCES workout_exercises(id) ON DELETE CASCADE,
+    set_no INTEGER NOT NULL CHECK(set_no > 0), set_type_id TEXT NOT NULL REFERENCES set_types(id),
+    set_type_name_snapshot TEXT NOT NULL, pair_count INTEGER NOT NULL CHECK(pair_count > 0),
+    assign_exercise_per_slot INTEGER NOT NULL, status TEXT NOT NULL CHECK(status IN ('pending','confirmed','imported')),
+    confirmed_at TEXT, UNIQUE(workout_exercise_id,set_no))''',
+  '''CREATE TABLE workout_set_entries (
+    workout_set_id TEXT NOT NULL REFERENCES workout_sets(id) ON DELETE CASCADE,
+    slot_no INTEGER NOT NULL CHECK(slot_no > 0), exercise_id TEXT NOT NULL REFERENCES exercises(id),
+    exercise_name_snapshot TEXT NOT NULL, input_weight_g INTEGER CHECK(input_weight_g >= 0),
+    reps INTEGER CHECK(reps >= 0), total_weight_g INTEGER CHECK(total_weight_g >= 0),
+    weight_scope_status TEXT NOT NULL DEFAULT '明确', result_status TEXT NOT NULL DEFAULT '未填',
+    note TEXT NOT NULL DEFAULT '', PRIMARY KEY(workout_set_id,slot_no))''',
+  'CREATE TABLE seed_versions (version INTEGER PRIMARY KEY)',
+  'CREATE INDEX workout_recent ON workouts(body_part_id,status,training_date,finished_at)',
+  'CREATE INDEX workout_entry_exercise ON workout_set_entries(exercise_id,workout_set_id)',
+  'CREATE INDEX workout_source_template ON workouts(source_template_id)',
+  'CREATE INDEX workout_source_workout ON workouts(source_workout_id)',
+  'CREATE INDEX workout_card_exercise ON workout_exercises(exercise_id)',
+  'CREATE INDEX workout_card_weight ON workout_exercises(weight_type_id)',
+  'CREATE INDEX workout_group_type ON workout_sets(set_type_id)',
+  'CREATE INDEX template_card_exercise ON template_exercises(exercise_id)',
+  'CREATE INDEX template_card_weight ON template_exercises(weight_type_id)',
+  'CREATE INDEX template_group_type ON template_sets(set_type_id)',
+  'CREATE INDEX template_slot_exercise ON template_set_slots(exercise_id)',
+];

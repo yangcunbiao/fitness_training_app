@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5fa">
+<title>训练记录 · 交互 Demo</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#1e2030;background:#eeedf5;--paper:#f8f8fc;--card:#fff;--ink:#1e2030;--muted:#62647a;--stroke:#e2e2ed;--purple:#5141b4;--tint:#ece9fb;--danger:#a02b46;--radius:18px;font-size:16px}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9b8fee;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:1.37rem;line-height:1.3;letter-spacing:-.025em}h2{font-size:1.13rem}h3{font-size:1rem}small,.muted{color:var(--muted);font-size:.88rem;line-height:1.5}
+.app{max-width:760px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);box-shadow:0 0 70px #21154913}
+.top{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--stroke);background:var(--paper);position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:11px}.mark{height:34px;width:34px;display:grid;place-items:center;background:#2d2456;color:#fff;border-radius:11px;font-weight:800}.top .muted{white-space:nowrap}
+main{padding:24px;flex:1}.stack{display:grid;gap:16px}.section{display:flex;align-items:center;justify-content:space-between;gap:10px}.section + .stack{margin-top:12px}
+.bottom{position:sticky;bottom:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--stroke);padding:8px 18px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px;z-index:3}.nav{background:transparent;border:0;color:var(--muted);border-radius:12px;padding:9px;display:flex;align-items:center;justify-content:center;gap:9px}.nav.active{background:var(--tint);color:#3d2d96;font-weight:700}.nav svg{width:19px;height:19px}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px}.card.hero{background:#2d2456;color:#fff;border-color:#2d2456}.hero small{color:#dbd4fa}
+.launchers{display:grid;gap:10px;grid-template-columns:1fr 1fr}.launch{min-height:78px;text-align:left;background:#fff;border:1px solid var(--stroke);border-radius:15px;padding:12px;color:var(--ink);display:flex;align-items:center;gap:10px;font-weight:650}.launch:hover{border-color:#9b8be6}.badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;background:var(--tint);color:#44329d}.badge svg{width:19px;height:19px}.launch.primary{grid-column:1/-1;min-height:70px;background:#2d2456;color:#fff;border:0}.launch.primary .badge{background:#ffffff23;color:#fff}
+label.field{display:grid;gap:6px;min-width:0;font-size:.9rem;font-weight:650}input,select{width:100%;min-height:43px;border-radius:10px;background:white;border:1px solid #d5d5e3;padding:9px 11px;color:var(--ink);min-width:0}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#575477 50%),linear-gradient(135deg,#575477 50%,transparent 50%);background-position:calc(100% - 15px) 19px,calc(100% - 10px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:26px}
+.weightFormula{font-family:ui-monospace,monospace}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cols > .wide{grid-column:1/-1}
+.btn{border:1px solid var(--stroke);padding:8px 13px;background:#fff;color:var(--ink);border-radius:10px;min-height:41px;font-weight:650;font-size:.91rem}.btn.primary{color:#fff;background:var(--purple);border-color:var(--purple)}.btn.soft{background:var(--tint);border-color:transparent;color:#392c91}.btn.danger{color:var(--danger)}.btn.square{padding-inline:10px;min-width:39px}.btn svg{width:16px;height:16px;vertical-align:middle}.foot{display:flex;justify-content:flex-end;gap:9px}.rule{height:1px;background:var(--stroke)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}.list li{padding:11px 13px;border-radius:11px;border:1px solid var(--stroke);background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
+.item{padding:13px 14px;display:grid;gap:10px}.item .open{background:none;border:0;text-align:left;color:var(--ink);padding:2px 0;display:grid;gap:4px;min-height:42px;width:100%}.item .open strong{overflow-wrap:anywhere}.item .row{justify-content:flex-end}
+.item{grid-template-columns:minmax(0,1fr) auto;align-items:center}.item-actions{display:flex;align-items:center;gap:7px}.item-menu{position:relative}.item-menu summary{display:grid;place-items:center;cursor:pointer;list-style:none;min-width:40px;min-height:41px;border:1px solid var(--stroke);border-radius:10px;background:#fff;color:var(--ink);font-size:1.2rem}.item-menu summary::-webkit-details-marker{display:none}.item-menu summary:focus-visible{outline:3px solid #9b8fee;outline-offset:2px}.item-menu[open] summary{background:var(--tint);color:var(--purple)}.item-popover{position:absolute;z-index:2;right:0;top:calc(100% + 6px);display:grid;gap:3px;min-width:120px;border:1px solid var(--stroke);border-radius:12px;background:white;box-shadow:0 10px 28px #20174928;padding:5px}.item-popover .btn{text-align:left;border:0}.item-popover .btn:hover:not(:disabled){background:var(--tint)}
+dialog{width:min(92vw,460px);padding:20px;border:1px solid var(--stroke);border-radius:var(--radius);color:var(--ink);background:var(--card);box-shadow:0 15px 55px #20174944}dialog::backdrop{background:#1e183b64}textarea{font:inherit;width:100%;padding:10px 11px;border:1px solid #d5d5e3;border-radius:10px;min-height:125px;background:#fff;color:var(--ink);resize:vertical}.reflection-text{white-space:pre-wrap}.reflection-limit{text-align:right}
+.chip{display:inline-block;background:var(--tint);color:#49369c;border-radius:999px;padding:4px 9px;font-size:.8rem;font-weight:650}.history{display:grid;gap:6px;overflow-wrap:anywhere;background:#f2efff;border-color:#dfd8fb}.group{display:grid;gap:12px}.groupNo{min-width:30px;min-height:30px;border-radius:9px;background:var(--tint);display:inline-grid;place-items:center;color:#3d2d96;font-size:.85rem;font-weight:740}.pairs{display:grid;gap:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair output,.pair .pair-note{grid-column:1/-1}.pair output{font-size:.83rem;color:var(--muted)}.pair-label{grid-column:1/-1;font-size:.86rem;color:var(--muted)}.help{color:var(--muted);font-size:.86rem;line-height:1.55}.error{color:var(--danger)}.toast{position:fixed;z-index:5;bottom:80px;left:50%;transform:translateX(-50%);background:#28223d;color:#fff;padding:10px 16px;border-radius:11px;max-width:min(90vw,540px);box-shadow:0 8px 24px #20174944;pointer-events:none}
+:empty.toast{display:none} [hidden]{display:none!important}
+.report-hero{display:grid;gap:17px}.report-hero h2{font-size:1.35rem}.report-period{display:flex;gap:7px;flex-wrap:wrap}.report-period .btn,.report-export{background:#ffffff17;color:#fff;border-color:#ffffff33}.report-period .selected,.report-export:hover{background:#fff;color:#30245e}.report-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.report-kpis div{background:#ffffff13;border-radius:12px;padding:11px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.report-kpis strong{font-size:clamp(1.06rem,4.1vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}.report-kpis small{font-size:.77rem}.chart-row{display:grid;grid-template-columns:6.1rem minmax(25px,1fr) minmax(4.2rem,auto);align-items:center;gap:8px;font-size:.87rem}.chart-row small{text-align:right}.chart-track{height:10px;border-radius:999px;background:var(--tint);overflow:hidden}.chart-track i{height:100%;display:block;border-radius:inherit;background:#6957c4}
+@media(max-width:560px){main{padding:17px 14px}.top{padding:13px 14px}.card{padding:14px}.launch{font-size:.93rem;padding:10px;gap:8px}.badge{height:30px;width:30px}.cols{gap:9px}.item .btn{min-height:36px}.top .muted{font-size:.77rem}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">训</span><h1 id="heading">训练记录</h1></div><small>交互 Demo</small></header>
+<main id="main"></main>
+<nav class="bottom" aria-label="主导航" id="nav"></nav>
+</div>
+<dialog id="reflection-dialog" aria-labelledby="reflection-title">
+<form id="reflection-form" class="stack">
+  <div class="stack"><h2 id="reflection-title">动作心得</h2><small id="reflection-action"></small></div>
+  <label class="field"><span>心得</span><textarea name="reflection" rows="5" aria-describedby="reflection-limit"></textarea></label>
+  <small class="reflection-limit" id="reflection-limit">0 / 1000 字</small>
+  <div class="foot"><button class="btn" type="button" id="cancel-reflection">取消</button><button class="btn primary" type="submit">保存心得</button></div>
+</form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script id="seed" type="application/json">{"catalog":[{"id":"ex-1","name":"上斜哑铃卧推","part":"胸"},{"id":"ex-2","name":"下斜卧推","part":"胸"},{"id":"ex-3","name":"平板卧推","part":"胸"},{"id":"ex-4","name":"蝴蝶机夹胸","part":"胸"},{"id":"ex-5","name":"对握推胸","part":"胸"},{"id":"ex-6","name":"卷腹","part":"胸"},{"id":"ex-7","name":"引体向上","part":"背"},{"id":"ex-8","name":"T杆划船","part":"背"},{"id":"ex-9","name":"单边绳索下拉","part":"背"},{"id":"ex-10","name":"半程硬拉","part":"背"},{"id":"ex-11","name":"单边俯身哑铃划船","part":"背"},{"id":"ex-12","name":"扭泰克对握下拉","part":"背"},{"id":"ex-13","name":"高位下拉","part":"背"},{"id":"ex-14","name":"史密斯推肩","part":"肩膀"},{"id":"ex-15","name":"侧平举","part":"肩膀"},{"id":"ex-16","name":"杠铃提拉","part":"肩膀"},{"id":"ex-17","name":"哑铃提拉","part":"肩膀"},{"id":"ex-18","name":"飞鸟","part":"肩膀"},{"id":"ex-19","name":"前平举","part":"肩膀"},{"id":"ex-20","name":"斜前推","part":"肩膀"},{"id":"ex-21","name":"坐姿拉后束","part":"肩膀"},{"id":"ex-22","name":"哑铃耸肩","part":"肩膀"},{"id":"ex-23","name":"卷腹","part":"肩膀"},{"id":"ex-24","name":"上斜凳碎颅者","part":"手臂"},{"id":"ex-25","name":"窄距卧推","part":"手臂"},{"id":"ex-26","name":"俯身绳索前拉","part":"手臂"},{"id":"ex-27","name":"直臂下压","part":"手臂"},{"id":"ex-28","name":"短杠铃蜘蛛弯举","part":"手臂"},{"id":"ex-29","name":"正握弯举","part":"手臂"},{"id":"ex-30","name":"上斜凳仰卧弯举","part":"手臂"},{"id":"ex-31","name":"绳索弯举（肱肌）","part":"手臂"},{"id":"ex-32","name":"坐姿龙门架二头弯举","part":"手臂"},{"id":"ex-33","name":"卷腹","part":"手臂"},{"id":"ex-34","name":"单边保加利亚蹲","part":"腿后侧"},{"id":"ex-35","name":"哑铃硬拉","part":"腿后侧"},{"id":"ex-36","name":"腿弯举","part":"腿后侧"},{"id":"ex-37","name":"腿屈伸","part":"腿后侧"},{"id":"ex-38","name":"臀桥","part":"腿后侧"},{"id":"ex-39","name":"内收","part":"腿后侧"},{"id":"ex-40","name":"哈克深蹲","part":"腿前侧"},{"id":"ex-41","name":"挂片腿屈伸","part":"腿前侧"},{"id":"ex-42","name":"倒蹬","part":"腿前侧"},{"id":"ex-43","name":"腿弯举","part":"腿前侧"},{"id":"ex-44","name":"内收","part":"腿前侧"},{"id":"ex-45","name":"外扩","part":"腿前侧"}],"history":[{"id":"C01-01","part":"胸","title":"胸 · 历史训练","date":"","items":[{"id":"hist-C01-01-1","actionId":"ex-1","partnerIds":[],"weightType":"side","sourceScope":"单只哑铃","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":6,"note":"","label":"","exerciseId":null}]}],"note":"40 kg 为单只哑铃，辅助半次不计"},{"id":"hist-C01-01-2","actionId":"ex-2","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":100,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":100,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":100,"reps":7,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":100,"reps":7,"note":"","label":"","exerciseId":null},{"weight":60,"reps":7,"note":"","label":"","exerciseId":null},{"weight":30,"reps":12,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-01-3","actionId":"ex-3","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":7,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"连续降重","count":3},"segments":[{"weight":120,"reps":5,"note":"","label":"","exerciseId":null},{"weight":60,"reps":5,"note":"","label":"","exerciseId":null},{"weight":40,"reps":9,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-01-4","actionId":"ex-4","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":16,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":15,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":14,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"二重量递减组","count":2},"segments":[{"weight":50,"reps":13,"note":"","label":"","exerciseId":null},{"weight":35,"reps":16,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认。原注：全部带到16"},{"id":"hist-C01-01-5","actionId":"ex-5","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":70,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":70,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":70,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":70,"reps":9,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-01-6","actionId":"ex-6","partnerIds":[],"weightType":"total","sourceScope":"自重","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]}],"note":""}]},{"id":"C01-02","part":"背","title":"背 · 历史训练","date":"","items":[{"id":"hist-C01-02-1","actionId":"ex-7","partnerIds":[],"weightType":"total","sourceScope":"自重／额外负重","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":8,"note":"自重组，额外负重为 0","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":30,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":30,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":30,"reps":9,"note":"","label":"","exerciseId":null}]}],"note":""},{"id":"hist-C01-02-2","actionId":"ex-8","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":14,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":13,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":40,"reps":12,"note":"","label":"","exerciseId":null},{"weight":20,"reps":13,"note":"","label":"","exerciseId":null},{"weight":10,"reps":16,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-02-3","actionId":"ex-9","partnerIds":[],"weightType":"side","sourceScope":"每侧","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":65,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":65,"reps":12,"note":"","label":"","exerciseId":null}]}],"note":"原文只记了2组"},{"id":"hist-C01-02-4","actionId":"ex-10","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":7,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":6,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认。原文只记了3组"},{"id":"hist-C01-02-5","actionId":"ex-11","partnerIds":[],"weightType":"side","sourceScope":"每侧","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":30,"reps":16,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":30,"reps":18,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":30,"reps":16,"note":"","label":"","exerciseId":null}]}],"note":""},{"id":"hist-C01-02-6","actionId":"ex-12","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":90,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":90,"reps":7,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":90,"reps":7,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":90,"reps":7,"note":"","label":"","exerciseId":null},{"weight":70,"reps":6,"note":"","label":"","exerciseId":null},{"weight":50,"reps":12,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-02-7","actionId":"ex-13","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":85,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":85,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":85,"reps":7,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"}]},{"id":"C01-03","part":"肩膀","title":"肩膀 · 历史训练","date":"","items":[{"id":"hist-C01-03-1","actionId":"ex-14","partnerIds":[],"weightType":"total","sourceScope":"总重","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":8,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":50,"reps":8,"note":"","label":"","exerciseId":null},{"weight":30,"reps":6,"note":"","label":"","exerciseId":null},{"weight":20,"reps":6,"note":"","label":"","exerciseId":null}]}],"note":"辅助半次不计"},{"id":"hist-C01-03-2","actionId":"ex-15","partnerIds":["ex-16"],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":15,"reps":26,"note":"","label":"侧平举","exerciseId":"ex-15"},{"weight":30,"reps":20,"note":"","label":"杠铃提拉","exerciseId":"ex-16"}]},{"no":2,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":15,"reps":24,"note":"","label":"侧平举","exerciseId":"ex-15"},{"weight":30,"reps":22,"note":"","label":"杠铃提拉","exerciseId":"ex-16"}]},{"no":3,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":15,"reps":21,"note":"","label":"侧平举","exerciseId":"ex-15"},{"weight":30,"reps":20,"note":"","label":"杠铃提拉","exerciseId":"ex-16"}]}],"note":"原重量口径待确认"},{"id":"hist-C01-03-3","actionId":"ex-17","partnerIds":["ex-18"],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":20,"reps":18,"note":"","label":"哑铃提拉","exerciseId":"ex-17"},{"weight":12.5,"reps":16,"note":"","label":"飞鸟","exerciseId":"ex-18"}]},{"no":2,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":20,"reps":18,"note":"","label":"哑铃提拉","exerciseId":"ex-17"},{"weight":12.5,"reps":18,"note":"","label":"飞鸟","exerciseId":"ex-18"}]},{"no":3,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":20,"reps":18,"note":"","label":"哑铃提拉","exerciseId":"ex-17"},{"weight":12.5,"reps":16,"note":"","label":"飞鸟","exerciseId":"ex-18"}]}],"note":"原重量口径待确认"},{"id":"hist-C01-03-4","actionId":"ex-19","partnerIds":["ex-20"],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":7.5,"reps":13,"note":"","label":"前平举","exerciseId":"ex-19"},{"weight":15,"reps":24,"note":"","label":"斜前推","exerciseId":"ex-20"}]},{"no":2,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":7.5,"reps":12,"note":"","label":"前平举","exerciseId":"ex-19"},{"weight":15,"reps":24,"note":"","label":"斜前推","exerciseId":"ex-20"}]},{"no":3,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":7.5,"reps":12,"note":"","label":"前平举","exerciseId":"ex-19"},{"weight":15,"reps":24,"note":"","label":"斜前推","exerciseId":"ex-20"}]}],"note":"原重量口径待确认"},{"id":"hist-C01-03-5","actionId":"ex-21","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":14,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":14,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":14,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":50,"reps":14,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-03-6","actionId":"ex-22","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":20,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":20,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":20,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":20,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]},{"no":5,"type":{"name":"正常组","count":1},"segments":[{"weight":20,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-03-7","actionId":"ex-23","partnerIds":[],"weightType":"total","sourceScope":"自重","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]}],"note":""}]},{"id":"C01-04","part":"手臂","title":"手臂 · 历史训练","date":"","items":[{"id":"hist-C01-04-1","actionId":"ex-24","partnerIds":["ex-25"],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":12.5,"reps":15,"note":"","label":"上斜凳碎颅者","exerciseId":"ex-24"},{"weight":12.5,"reps":14,"note":"","label":"窄距卧推","exerciseId":"ex-25"}]},{"no":2,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":12.5,"reps":14,"note":"","label":"上斜凳碎颅者","exerciseId":"ex-24"},{"weight":12.5,"reps":22,"note":"","label":"窄距卧推","exerciseId":"ex-25"}]},{"no":3,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":12.5,"reps":11,"note":"","label":"上斜凳碎颅者","exerciseId":"ex-24"},{"weight":12.5,"reps":18,"note":"","label":"窄距卧推","exerciseId":"ex-25"}]}],"note":"原重量口径待确认。配对动作均为12.5kg"},{"id":"hist-C01-04-2","actionId":"ex-26","partnerIds":["ex-27"],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":50,"reps":9,"note":"","label":"俯身绳索前拉","exerciseId":"ex-26"},{"weight":60,"reps":12,"note":"","label":"直臂下压","exerciseId":"ex-27"}]},{"no":2,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":50,"reps":9,"note":"","label":"俯身绳索前拉","exerciseId":"ex-26"},{"weight":60,"reps":12,"note":"","label":"直臂下压","exerciseId":"ex-27"}]},{"no":3,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":50,"reps":9,"note":"","label":"俯身绳索前拉","exerciseId":"ex-26"},{"weight":60,"reps":12,"note":"","label":"直臂下压","exerciseId":"ex-27"}]}],"note":"原重量口径待确认"},{"id":"hist-C01-04-3","actionId":"ex-28","partnerIds":["ex-29"],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":25,"reps":11,"note":"","label":"短杠铃蜘蛛弯举","exerciseId":"ex-28"},{"weight":20,"reps":14,"note":"","label":"正握弯举","exerciseId":"ex-29"}]},{"no":2,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":25,"reps":11,"note":"","label":"短杠铃蜘蛛弯举","exerciseId":"ex-28"},{"weight":20,"reps":12,"note":"","label":"正握弯举","exerciseId":"ex-29"}]},{"no":3,"type":{"name":"复合组","count":2,"compound":true},"segments":[{"weight":25,"reps":8,"note":"","label":"短杠铃蜘蛛弯举","exerciseId":"ex-28"},{"weight":20,"reps":12,"note":"","label":"正握弯举","exerciseId":"ex-29"}]}],"note":"原重量口径待确认"},{"id":"hist-C01-04-4","actionId":"ex-30","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":12.5,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":12.5,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":12.5,"reps":14,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认。原文只记了3组"},{"id":"hist-C01-04-5","actionId":"ex-31","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":35,"reps":16,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":35,"reps":14,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":35,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":35,"reps":12,"note":"","label":"","exerciseId":null},{"weight":25,"reps":12,"note":"","label":"","exerciseId":null},{"weight":15,"reps":14,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-04-6","actionId":"ex-32","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":8,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认。超级顶峰收缩"},{"id":"hist-C01-04-7","actionId":"ex-33","partnerIds":[],"weightType":"total","sourceScope":"自重","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":0,"reps":20,"note":"","label":"","exerciseId":null}]}],"note":""}]},{"id":"C01-05","part":"腿后侧","title":"腿后侧 · 历史训练","date":"","items":[{"id":"hist-C01-05-1","actionId":"ex-34","partnerIds":[],"weightType":"side","sourceScope":"每侧","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":25,"reps":16,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":25,"reps":16,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":25,"reps":16,"note":"","label":"","exerciseId":null}]}],"note":""},{"id":"hist-C01-05-2","actionId":"ex-35","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":30,"reps":11,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":35,"reps":11,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":35,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":35,"reps":10,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-05-3","actionId":"ex-36","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":45,"reps":9,"note":"开始抽筋","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":40,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":5,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":40,"reps":9,"note":"","label":"","exerciseId":null},{"weight":25,"reps":12,"note":"","label":"","exerciseId":null},{"weight":10,"reps":12,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-05-4","actionId":"ex-37","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":11,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":9,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认。原文只记了4组"},{"id":"hist-C01-05-5","actionId":"ex-38","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":9,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":120,"reps":9,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-05-6","actionId":"ex-39","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":105,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":105,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":90,"reps":11,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":90,"reps":10,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"}]},{"id":"C01-06","part":"腿前侧","title":"腿前侧 · 历史训练","date":"","items":[{"id":"hist-C01-06-1","actionId":"ex-40","partnerIds":[],"weightType":"side","sourceScope":"每侧","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":85,"reps":16,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":85,"reps":14,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":85,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":75,"reps":12,"note":"","label":"","exerciseId":null},{"weight":50,"reps":12,"note":"","label":"","exerciseId":null},{"weight":35,"reps":12,"note":"","label":"","exerciseId":null}]}],"note":""},{"id":"hist-C01-06-2","actionId":"ex-41","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":60,"reps":13,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":60,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":60,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"五重量递减组","count":5},"segments":[{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null},{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null},{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null},{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null},{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-06-3","actionId":"ex-42","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":130,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"递减组（段数未记）","count":1},"segments":[{"weight":"","reps":"","note":"递减段数量、重量和次数未记，此行为占位","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-06-4","actionId":"ex-43","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":70,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":70,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":70,"reps":12,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"三重量递减组","count":3},"segments":[{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null},{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null},{"weight":"","reps":"","note":"该段重量和次数未记","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-06-5","actionId":"ex-44","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":10,"note":"","label":"","exerciseId":null}]},{"no":4,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":10,"note":"","label":"","exerciseId":null}]}],"note":"原重量口径待确认"},{"id":"hist-C01-06-6","actionId":"ex-45","partnerIds":[],"weightType":"total","sourceScope":"待确认","groups":[{"no":1,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]},{"no":2,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]},{"no":3,"type":{"name":"正常组","count":1},"segments":[{"weight":80,"reps":"","note":"力竭，次数未记","label":"","exerciseId":null}]}],"note":"原重量口径待确认"}]}],"parts":["胸","背","肩膀","手臂","腿后侧","腿前侧"]}</script>
+<script>'use strict';
+const seed = JSON.parse(document.querySelector('#seed').textContent);
+const key = 'fitness-record-demo-v1';
+const defaultState = {
+  parts: seed.parts, actions: seed.catalog, history: seed.history,
+  weights: [
+    { id:'barbell', name:'杠铃单边', label:'杠铃单边重量', formula:'填写重量*2+20' },
+    { id:'side', name:'单边', label:'单边重量', formula:'填写重量*2' },
+    { id:'total', name:'总重', label:'总重', formula:'填写重量' }
+  ],
+  types: [{name:'正常组',count:1},{name:'二重量递减组',count:2}],
+  templates:[], draft:null
+};
+const clone = value => JSON.parse(JSON.stringify(value));
+let state;
+try { state = JSON.parse(localStorage.getItem(key)) ?? clone(defaultState); }
+catch { state = clone(defaultState); }
+let storageAvailable = true;
+function persist() {
+  try { localStorage.setItem(key, JSON.stringify(state)); }
+  catch { storageAvailable = false; }
+}
+function id() {
+  return typeof crypto !== 'undefined' && crypto.randomUUID
+    ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+function today() {
+  const date = new Date();
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+}
+function formulaError(message) { throw new Error(message); }
+
+// The parser accepts only the documented variable, numeric literals and arithmetic.
+function compileFormula(source) {
+  if (!source.trim() || source.length > 160) formulaError('请输入 1–160 字的公式');
+  const input = source.replace(/[\u00d7\uff0a]/g,'*').replace(/[\u00f7\uff0f]/g,'/').replace(/\uff0b/g,'+').replace(/\uff0d/g,'-').replace(/\uff08/g,'(').replace(/\uff09/g,')');
+  const tokens = [];
+  for (let offset = 0; offset < input.length;) {
+    const match = input.slice(offset).match(/^(?:\s+|填写重量|(?:\d+(?:\.\d*)?|\.\d+)|[+\-*/()])/);
+    if (!match) formulaError('公式只允许填写重量、数字、括号和 + − × ÷');
+    if (match[0].trim()) tokens.push(match[0]);
+    offset += match[0].length;
+  }
+  let cursor = 0;
+  const at = () => tokens[cursor];
+  const take = () => tokens[cursor++];
+  function unary() {
+    const token = take();
+    if (token === '+' || token === '-') {
+      const value = unary();
+      return token === '+' ? value : combine(() => 0, '-', value);
+    }
+    if (token === '(') {
+      const inner = expression();
+      if (take() !== ')') formulaError('括号没有成对闭合');
+      return inner;
+    }
+    if (token === '填写重量') return n => n;
+    if (token && /^\d|^\.\d/.test(token)) {
+      const value = Number(token);
+      if (!Number.isFinite(value)) formulaError('数字超出计算范围');
+      return Object.assign(() => value, {constant:value});
+    }
+    formulaError('运算符、数字或括号的位置不正确');
+  }
+  function combine(left, op, right) {
+    if (op === '/' && right.constant === 0) formulaError('除数不能为 0');
+    const calculate = n => {
+      const a = left(n), b = right(n);
+      const value = op === '+' ? a+b : op === '-' ? a-b : op === '*' ? a*b : a/b;
+      if (!Number.isFinite(value)) formulaError(b === 0 && op === '/' ? '除数不能为 0' : '结果超出计算范围');
+      return value;
+    };
+    if (left.constant !== undefined && right.constant !== undefined) calculate.constant = calculate(0);
+    return calculate;
+  }
+  function product() {
+    let result = unary();
+    while (at() === '*' || at() === '/') result = combine(result,take(),unary());
+    return result;
+  }
+  function expression() {
+    let result = product();
+    while (at() === '+' || at() === '-') result = combine(result,take(),product());
+    return result;
+  }
+  const result = expression();
+  if (cursor !== tokens.length) formulaError('数字、变量或括号之间缺少运算符');
+  return result;
+}
+const weightType = value => state.weights.find(w=>w.id===value) ?? state.weights[2];
+const action = value => state.actions.find(a=>a.id===value);
+const hasResult = segment => segment.weight !== '' || segment.reps !== '';
+function group(type = state.types[0], number = 1) {
+  return { no:number, type:clone(type), segments:Array.from({length:type.count},()=>({weight:'',reps:'',label:'',note:''})) };
+}
+function workoutItem(actionId) {
+  return { id:id(), actionId, partnerIds:[], weightType:'total', groups:[group()], note:'' };
+}
+function begin(kind) {
+  if (!state.draft || state.draft.kind !== kind) state.draft = { id:id(), kind, title:'', date:kind==='training'?today():'', part:'', items:[] };
+  persist();
+}
+function compoundType(g) {
+  return g.type.compound || (g.type.name==='超级组' && g.segments.some(s=>s.label));
+}
+function displayedType(g) {
+  return compoundType(g) ? {...g.type, name:g.type.name==='超级组'?'复合组':g.type.name, count:g.segments.length, compound:true} : {...g.type,count:g.segments.length};
+}
+function segmentAction(item,g,index) {
+  const slot=g.segments[index];
+  if (slot?.exerciseId) return slot.exerciseId;
+  if (slot?.label) return state.actions.find(a=>a.name===slot.label && a.part===action(item.actionId)?.part)?.id ?? '';
+  return index===0 ? item.actionId : '';
+}
+function typeKey(t) { return JSON.stringify([t.name,t.count,!!t.compound]); }
+function groupOptions(g) {
+  const options = [...state.types,{name:'复合组',count:2,compound:true},displayedType(g)];
+  return [...new Map(options.map(t=>[typeKey(t),t])).values()];
+}
+function modelLabel(item) {
+  const ids = new Set([item.actionId]);
+  for (const g of item.groups) if (compoundType(g)) for (const [index] of g.segments.entries()) ids.add(segmentAction(item,g,index));
+  return [...ids].map(a=>action(a)?.name).filter(Boolean).join(' ＋ ') || '未选择动作';
+}
+function sessionsFor(part) {
+  if (!part) return [];
+  return state.history.filter(item=>item.part===part).sort((a,b)=>b.date.localeCompare(a.date));
+}
+function copyItems(source, mode) {
+  return source.items.map(original=>{
+    const copy = clone(original);
+    copy.id = id();
+    if(mode==='history'&&!copy.sourceScope) copy.sourceScope=seed.history.flatMap(s=>s.items).find(i=>i.id===original.id)?.sourceScope;
+    delete copy.reflection;
+    if (mode === 'template') {
+      copy.note = '';
+      for (const g of copy.groups) for (const s of g.segments) {
+        s.weight = '';
+        s.reps = '';
+        s.note = '';
+      }
+    }
+    return copy;
+  });
+}
+function latestAction(draft,item) {
+  for (const session of sessionsFor(draft.part)) {
+    const match = session.items.find(i=>i.actionId===item.actionId && (i.reflection || i.groups.some(g=>g.segments.some(hasResult))));
+    if (match) return match;
+  }
+  return null;
+}
+function totalFor(w,value) {
+  if (value === '') return '';
+  try {
+    const result = compileFormula(w.formula)(Number(value));
+    return '总重 ' + Number(result.toFixed(6)) + ' kg';
+  } catch(error) {
+    return error.message;
+  }
+}
+
+
+
+
+
+
+
+
+
+const finiteValue = n => n !== '' && n !== null && n !== undefined && Number.isFinite(Number(n));
+const reportNumber = n => new Intl.NumberFormat('zh-CN',{maximumFractionDigits:3}).format(n);
+const roundMetric = n => Number(n.toFixed(6));
+let reportPeriod = 0, reportAction = '', reportScope = '';
+function analysisRows(sessions) {
+  return sessions.flatMap(session=>session.items.flatMap((item,position)=>{
+    const w=weightType(item.weightType);
+    const sourceScope=item.sourceScope || seed.history.find(s=>s.id===session.id)?.items.find(i=>i.id===item.id)?.sourceScope;
+    const unknown=sourceScope==='待确认' || sourceScope==='杠铃片重量' || item.note?.includes('原重量口径待确认');
+    const scope=unknown?'待确认':sourceScope||w.name;
+    return item.groups.flatMap(g=>g.segments.map((slot,index)=>{
+      const ex=compoundType(g) ? segmentAction(item,g,index) : item.actionId;
+      const input=finiteValue(slot.weight)?Number(slot.weight):null;
+      const reps=finiteValue(slot.reps)?Number(slot.reps):null;
+      const status=reps!==null?'已记录次数':slot.note?.startsWith('力竭')?'力竭，次数未记':input!==null?'仅重量':'未记录';
+      let total=null;
+      if(input!==null && !unknown && scope!=='自重') {
+        try { total=roundMetric(compileFormula(w.formula)(input)); } catch {}
+      }
+      return {
+        sessionId:session.id,date:session.date||'',title:session.title,part:session.part,
+        itemId:item.id,position:position+1,groupId:item.id+'/'+g.no,groupNo:g.no,
+        type:displayedType(g).name, count:g.segments.length, slotNo:index+1,
+        exerciseId:ex,exercise:action(ex)?.name||slot.label||'',scope,formula:unknown?'':w.formula,input,reps,total,
+        volume:total!==null && reps!==null ? roundMetric(total*reps):null,
+        status,note:slot.note||''
+      };
+    }));
+  }));
+}
+function shiftDate(date,offset) {
+  const shifted = new Date(date+'T12:00:00');
+  shifted.setDate(shifted.getDate()+offset);
+  return [shifted.getFullYear(),shifted.getMonth()+1,shifted.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+}
+function scopeKey(row) { return JSON.stringify([row.scope,row.formula]); }
+const isMeasured = r => r.total!==null && r.reps>0;
+function summaryRows(sessions,rows) {
+  return state.parts.map(part=>{
+    const subset=rows.filter(r=>r.part===part && r.status!=='未记录');
+    const volumes=subset.filter(r=>r.volume!==null);
+    return [part,sessions.filter(s=>s.part===part).length,new Set(subset.map(r=>r.groupId)).size,
+      volumes.length?roundMetric(volumes.reduce((n,r)=>n+r.volume,0)):null,volumes.length];
+  });
+}
+function reportView() {
+  const end=today();
+  const begin=reportPeriod?shiftDate(end,1-reportPeriod):'';
+  const sessions=state.history.filter(s=>!reportPeriod||(s.date&&s.date>=begin&&s.date<=end));
+  const rows=analysisRows(sessions);
+  const summary=summaryRows(sessions,rows);
+  const total=rows.filter(r=>r.volume!==null);
+  const volume=total.reduce((n,r)=>n+r.volume,0);
+  const groups=new Set(rows.filter(r=>r.status!=='未记录').map(r=>r.groupId)).size;
+  const unknown=sessions.filter(s=>!s.date).length;
+  const biggest=Math.max(1,...summary.map(r=>r[2]));
+  const partChart=summary.filter(r=>r[1]||r[2]).map(([part,days,sets])=>'<div class="chart-row"><span>'+esc(part)+'</span><div class="chart-track" aria-hidden="true"><i style="width:'+sets/biggest*100+'%"></i></div><small>'+sets+' 组 · '+days+' 场</small></div>').join('');
+  const exerciseChoices=[...new Map(rows.filter(r=>r.exerciseId && (isMeasured(r)||r.reps>0)).map(r=>[r.exerciseId,r.exercise])).entries()];
+  const chosen=exerciseChoices.some(([id])=>id===reportAction)?reportAction:exerciseChoices[0]?.[0];
+  const actionRows=rows.filter(r=>r.exerciseId===chosen && r.reps>0);
+  const scopes=[...new Map(actionRows.map(r=>[scopeKey(r),r.scope])).entries()];
+  const chosenScope=scopes.some(([id])=>id===reportScope)?reportScope:scopes[0]?.[0];
+  const selectedRows=actionRows.filter(r=>scopeKey(r)===chosenScope);
+  const useLoad=selectedRows.some(isMeasured);
+  const candidates=selectedRows.filter(r=>useLoad?isMeasured(r):r.scope!=='待确认'||r.input!==null);
+  const metric=r=>useLoad?r.total:r.scope==='待确认'?r.input:r.reps;
+  const bestSessions=new Map();
+  for(const r of candidates) {
+    const best=bestSessions.get(r.sessionId);
+    if(!best||metric(r)>metric(best)||(metric(r)===metric(best)&&r.reps>best.reps)) bestSessions.set(r.sessionId,r);
+  }
+  const points=[...bestSessions.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7).reverse();
+  const dated=points.filter(r=>r.date);
+  const highest=Math.max(1,...points.map(metric));
+  const qtyLabel=useLoad?'单组最高总重':selectedRows[0]?.scope==='待确认'?'单组最高填写重量（口径待确认）':'单组最高次数';
+  const unit=useLoad||selectedRows[0]?.scope==='待确认'?' kg':' 次';
+  const frequency=Array.from({length:4},(_,i)=>{
+    const from=shiftDate(end,-27+i*7), to=shiftDate(end,-21+i*7);
+    return [from,to,state.history.filter(s=>s.date&&s.date>=from&&s.date<=to).length];
+  });
+  const peak=Math.max(1,...frequency.map(d=>d[2]));
+  return '<div class="stack"><section class="card hero report-hero">'+header('训练概览',btn('导出 Excel','export-workout','report-export'))+
+    '<div class="report-period" aria-label="统计时间">'+[[28,'近 28 天'],[90,'近 90 天'],[0,'全部']].map(([n,label])=>'<button type="button" class="btn '+(reportPeriod===n?'selected':'')+'" aria-pressed="'+(reportPeriod===n)+'" data-do="report-range" data-period="'+n+'">'+label+'</button>').join('')+'</div>'+
+    '<div class="report-kpis"><div><small>训练场次</small><strong>'+sessions.length+'</strong></div><div><small>已记录组数</small><strong>'+groups+'</strong></div><div><small>可计算训练量</small><strong>'+(total.length?reportNumber(volume):'—')+'</strong><small>kg × 次</small></div></div>'+
+    (unknown?'<small>其中 '+unknown+' 场未记录日期，已排除在日期趋势外。</small>':'')+'</section>'+
+    '<section class="card stack">'+header('部位训练分布')+(partChart||empty('这个时间范围内暂无训练记录。'))+'</section>'+
+    '<section class="card stack">'+header('近四周训练频率')+(frequency.some(f=>f[2])?frequency.map(([from,to,num])=>'<div class="chart-row"><span>'+from.slice(5)+' ~ '+to.slice(5)+'</span><div class="chart-track" aria-hidden="true"><i style="width:'+num/peak*100+'%"></i></div><small>'+num+' 场</small></div>').join(''):empty('近四周暂无带日期的记录。完成一场训练后，这里会显示每周场次。'))+'</section>'+
+    '<section class="card stack">'+header('动作表现')+(chosen?'<div class="cols">'+field('动作',select(exerciseChoices,chosen,'data-report-action'))+
+    field('重量口径',select(scopes,chosenScope,'data-report-scope'))+'</div><p class="help">'+esc(qtyLabel)+'</p>'+
+    (points.length?points.map(r=>'<div class="chart-row"><span>'+esc(r.date?r.date.slice(5):'日期未记')+'</span><div class="chart-track" aria-hidden="true"><i style="width:'+Math.max(0,metric(r))/highest*100+'%"></i></div><small>'+esc(reportNumber(metric(r))+unit+(useLoad||r.scope==='待确认'?' × '+r.reps+' 次':''))+'</small></div>').join(''):empty('当前口径暂无可比较的成绩。'))+
+    (dated.length<2?'<p class="help">同一动作和重量口径有至少两场带日期的训练后，可以按时间比较。</p>':''):empty('这个时间范围内暂无动作成绩。'))+'</section>'+
+    '<p class="help">一组有多对重量和次数时仍计一组。训练量只累计重量口径明确、可换算总重且有次数的记录。</p></div>';
+}
+
+
+
+// Build the small Open XML package in the browser so the offline demo can export.
+const encoder = new TextEncoder();
+const crcTable = Uint32Array.from({length:256},(_,i)=>{
+  let crc=i;
+  for(let bit=0;bit<8;bit++) crc=crc&1?0xedb88320^(crc>>>1):crc>>>1;
+  return crc>>>0;
+});
+function crc32(bytes) {
+  let crc=0xffffffff;
+  for(const byte of bytes) crc=crcTable[(crc^byte)&255]^(crc>>>8);
+  return (crc^0xffffffff)>>>0;
+}
+function zipFiles(files) {
+  const payload=[], directory=[];
+  let offset=0, directorySize=0;
+  for(const [name,content] of files) {
+    const path=encoder.encode(name), bytes=encoder.encode(content), crc=crc32(bytes);
+    const local = new Uint8Array(30), central = new Uint8Array(46);
+    const l = new DataView(local.buffer), c = new DataView(central.buffer);
+    const put=(v,position,value,width=2)=>width===4?v.setUint32(position,value,true):v.setUint16(position,value,true);
+    put(l,0,0x04034b50,4); put(l,4,20); put(l,12,33); put(l,14,crc,4);
+    put(l,18,bytes.length,4); put(l,22,bytes.length,4); put(l,26,path.length);
+    put(c,0,0x02014b50,4); put(c,4,20); put(c,6,20); put(c,14,33);
+    put(c,16,crc,4); put(c,20,bytes.length,4); put(c,24,bytes.length,4); put(c,28,path.length); put(c,42,offset,4);
+    payload.push(local,path,bytes);
+    directory.push(central,path);
+    offset+=local.length+path.length+bytes.length;
+    directorySize+=central.length+path.length;
+  }
+  const footer=new Uint8Array(22), f=new DataView(footer.buffer);
+  f.setUint32(0,0x06054b50,true); f.setUint16(8,files.length,true); f.setUint16(10,files.length,true);
+  f.setUint32(12,directorySize,true); f.setUint32(16,offset,true);
+  return new Blob([...payload,...directory,footer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xmlDoc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const sheetNs='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const relationNs='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const packageRel='http://schemas.openxmlformats.org/package/2006/relationships';
+const xEsc=value=>String(value).replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);
+function columnName(index) {
+  let col='';
+  for(let n=index+1;n>0;n=Math.floor((n-1)/26)) col=String.fromCharCode(65+(n-1)%26)+col;
+  return col;
+}
+function worksheet(rows) {
+  const last=columnName(rows[0].length-1)+rows.length;
+  const cols=rows[0].map((head,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(48,Math.max(18,head.length*1.15+4))+'" customWidth="1"/>').join('');
+  const data=rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((value,j)=>{
+    if(value===null||value===undefined||value==='')return '';
+    const ref=' r="'+columnName(j)+(i+1)+'"'+(i===0?' s="1"':'');
+    return typeof value==='number'&&Number.isFinite(value)?'<c'+ref+'><v>'+value+'</v></c>':'<c'+ref+' t="inlineStr"><is><t xml:space="preserve">'+xEsc(value)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  return xmlDoc+'<worksheet xmlns="'+sheetNs+'"><dimension ref="A1:'+last+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+cols+'</cols><sheetData>'+data+'</sheetData><autoFilter ref="A1:'+last+'"/></worksheet>';
+}
+function exportWorkbook() {
+  const sessions=[...state.history].sort((a,b)=>b.date.localeCompare(a.date));
+  const rows=analysisRows(sessions);
+  const sheets=[
+    ['部位汇总', [['body_part','workout_count','recorded_group_count','known_volume_kg_reps','volume_entry_count'],...summaryRows(sessions,rows)]],
+    ['训练场次',[['workout_id','training_date','title','body_part','exercise_block_count','source'],...sessions.map(s=>[s.id,s.date,s.title,s.part,s.items.length,seed.history.some(h=>h.id===s.id)?'历史导入':'本地训练'])]],
+    ['逐对明细',[['workout_id','training_date','body_part','exercise_block_id','exercise_position','group_id','group_no','group_type','pair_count','slot_no','exercise_id','exercise_name','weight_scope','weight_formula','input_weight_kg','total_weight_kg','reps','volume_kg_reps','record_status','slot_note'],
+      ...rows.map(r=>[r.sessionId,r.date,r.part,r.itemId,r.position,r.groupId,r.groupNo,r.type,r.count,r.slotNo,r.exerciseId,r.exercise,r.scope,r.formula,r.input,r.total,r.reps,r.volume,r.status,r.note])]],
+    ['动作与心得',[['workout_id','exercise_block_id','exercise_position','primary_exercise_id','action_name','reflection','import_note'],
+      ...sessions.flatMap(s=>s.items.map((item,i)=>[s.id,item.id,i+1,item.actionId,modelLabel(item),item.reflection,item.note]))]],
+    ['字段说明',[['field_or_rule','definition'],['workout_id','训练场次的主键。由逐对明细和动作与心得关联到训练场次。'],['exercise_block_id','本场动作卡片唯一 ID。可关联到动作心得。'],['group_id','去重后的组计数键。普通组、递减组、复合组都按 group_id 计一组。'],['slot_no','组内顺序，从 1 起。复合组每对可对应不同动作。'],['training_date','训练本地日期文本 YYYY-MM-DD。空白表示日期未知，不用于周频率或时间趋势。'],['weight_scope','比较同一动作时应保留重量口径。待确认的历史重量保留原输入，不计算总重。'],['input_weight_kg','原填写重量，单位 kg。零值保留。自重及额外负重按其口径解释。'],['total_weight_kg','按当时记录的重量类型计算。自重本身不纳入外部负重统计。'],['volume_kg_reps','总重 × 次数。缺重量、口径待确认或缺次数时为空，不补零。'],['record_status','区分记录了次数、仅有重量、力竭未记次数和未记录。'],['volume_entry_count','有可计算训练量的明细对数，用于判断统计覆盖范围。'],['导出范围','全部已保存训练及历史数据，含无日期记录。草稿不会导出，首页筛选不会限制导出。'],['AI 分析建议','按日期和部位统计频率，按 group_id 去重数训练组。同一动作、同一重量口径下比较负重和次数。注明缺日期或口径待确认的样本。']]]
+  ];
+  const types=xmlDoc+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>';
+  const rel=(id,type,target)=>'<Relationship Id="'+id+'" Type="'+relationNs+'/'+type+'" Target="'+target+'"/>';
+  const relatives=x=>xmlDoc+'<Relationships xmlns="'+packageRel+'">'+x+'</Relationships>';
+  const book=xmlDoc+'<workbook xmlns="'+sheetNs+'" xmlns:r="'+relationNs+'"><bookViews><workbookView/></bookViews><sheets>'+sheets.map(([name],i)=>'<sheet name="'+xEsc(name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>';
+  const styles=xmlDoc+'<styleSheet xmlns="'+sheetNs+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF34285C"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const files=[['[Content_Types].xml',types],['_rels/.rels',relatives(rel('rId1','officeDocument','xl/workbook.xml'))],['xl/workbook.xml',book],
+    ['xl/_rels/workbook.xml.rels',relatives(sheets.map((_,i)=>rel('rId'+(i+1),'worksheet','worksheets/sheet'+(i+1)+'.xml')).join('')+rel('rId'+(sheets.length+1),'styles','styles.xml'))],['xl/styles.xml',styles],
+    ...sheets.map(([,data],i)=>['xl/worksheets/sheet'+(i+1)+'.xml',worksheet(data)])];
+  const url=URL.createObjectURL(zipFiles(files));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='训练记录-'+today()+'.xlsx';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast('已导出 '+sessions.length+' 场训练');
+}
+
+
+
+
+const main = document.querySelector('#main');
+const nav = document.querySelector('#nav');
+const heading = document.querySelector('#heading');
+let page = 'home', activeItem = '', toastTimer;
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const icons = {
+  home:'M3 11l9-7 9 7v9h-6v-6H9v6H3z', ops:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+  add:'M12 5v14M5 12h14', move:'M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10',
+  group:'M4 7h16M4 12h16M4 17h16', template:'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h6',
+  weight:'M5 9h14l2 11H3z M9 9V6a3 3 0 1 1 6 0v3', part:'M12 3v18M3 12h18 M6 6l12 12M18 6 6 18'
+};
+const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
+function btn(label, cmd, variant='', data='', disabled=false) {
+  return '<button type="button" class="btn '+variant+'" data-do="'+cmd+'" '+data+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+}
+const field = (label, html, cls='') => '<label class="field '+cls+'"><span>'+esc(label)+'</span>'+html+'</label>';
+function options(values,selected,placeholder='') {
+  return (placeholder?'<option value="">'+esc(placeholder)+'</option>':'') + values.map(([key,label])=>
+    '<option value="'+esc(key)+'"'+(String(key)===String(selected)?' selected':'')+'>'+esc(label)+'</option>').join('');
+}
+function select(values, current, props='', hint='') {
+  return '<select '+props+'>'+options(values,current,hint)+'</select>';
+}
+const partPairs = ()=>state.parts.map(p=>[p,p]);
+const weightPairs = ()=>state.weights.map(w=>[w.id,w.name]);
+function header(title, trailing='') { return '<div class="section"><h2>'+esc(title)+'</h2>'+trailing+'</div>'; }
+const back = (cmd='ops')=>btn('返回',cmd);
+const empty = message=>'<p class="muted">'+esc(message)+'</p>';
+function toast(message) {
+  const node = document.querySelector('#toast');
+  node.textContent = message;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{node.textContent='';},3100);
+}
+function go(next) {
+  page=next;
+  render();
+  window.scrollTo(0,0);
+  main.focus({preventScroll:true});
+}
+main.tabIndex = -1;
+function render() {
+  const homepage = page === 'home';
+  heading.textContent = homepage ? '训练记录' : (page==='ops'?'操作':page==='draft'?(state.draft.kind==='template'?'训练模板':'新建训练'):page==='detail'?'动作详情':({part:'训练部位',action:'动作库',weight:'动作重量类型',type:'组类型'}[page]??'训练记录'));
+  nav.innerHTML = [['home','首页'],['ops','操作']].map(([key,label])=>'<button type="button" class="nav '+((key==='home')===homepage?'active':'')+'" data-do="'+key+'"'+((key==='home')===homepage?' aria-current="page"':'')+'>'+icon(key)+esc(label)+'</button>').join('');
+  if (homepage) { main.innerHTML=reportView();return; }
+  if(page==='ops') { main.innerHTML=operations();return; }
+  if(page==='pick') { main.innerHTML=chooseAction();return; }
+  if(page==='draft') { main.innerHTML=draftView();return; }
+  if(page==='detail') { main.innerHTML=detailView();return; }
+  main.innerHTML=management(page);
+}
+function operations() {
+  const entries = [
+    ['training','新建训练','add'],['action','添加动作','move'],['type','添加组类型','group'],
+    ['template','添加训练模板','template'],['weight','添加动作重量类型','weight'],['part','添加训练部位','part']
+  ];
+  const tiles=entries.map(([key,label,ico])=>'<button type="button" class="launch '+(key==='training'?'primary':'')+'" data-do="'+key+'"><span class="badge">'+icon(ico)+'</span>'+label+'</button>').join('');
+  return '<div class="stack">'+header('训练与设置')+'<div class="launchers">'+tiles+'</div></div>';
+}
+function management(kind) {
+  const nameField = label=>field(label,'<input name="name" required maxlength="64" autocomplete="off">');
+  let fields='', rows=[];
+  if(kind==='part') { fields=nameField('训练部位名称'); rows=state.parts.map(p=>[p,'']); }
+  if(kind==='action') {
+    fields=nameField('动作名称')+field('训练部位',select(partPairs(),'','name="part" required','选择部位'));
+    rows=state.actions.map(a=>[a.name,a.part]);
+  }
+  if(kind==='type') {
+    fields=nameField('组类型名称')+field('重量 × 次数的对数','<div class="row"><button type="button" class="btn square" data-do="less-pairs" aria-label="减少一对">−</button><input name="count" type="number" inputmode="numeric" min="1" required step="1" value="1" style="flex:1;width:60px"><button type="button" class="btn square" data-do="more-pairs" aria-label="增加一对">＋</button></div>');
+    fields+='<label class="row"><input type="checkbox" name="compound" style="width:auto;min-height:0"> 每对可选择不同动作</label><p class="help">勾选后，在训练或模板的组详情里逐对选动作。</p>';
+    rows=state.types.map(t=>[t.name,t.count+' 对'+(t.compound?' · 复合组':'')]);
+  }
+  if(kind==='weight') {
+    fields=nameField('名称')+field('填写重量','<input name="label" required maxlength="36" placeholder="例如 单边重量">')
+      +field('总重计算公式','<input class="weightFormula" name="formula" required maxlength="160" placeholder="填写重量*2+20">')
+      +'<p class="help">唯一变量是「填写重量」。支持数字、括号和 + − × ÷。例如填 40 kg，公式「填写重量*2+20」算出 100 kg。</p>';
+    rows=state.weights.map(w=>[w.name,w.formula]);
+  }
+  return '<div class="stack">'+header('新增'+({part:'训练部位',action:'动作',type:'组类型',weight:'动作重量类型'}[kind]),back())
+    +'<form class="card stack" data-form="'+kind+'">'+fields+'<p class="help error" role="alert" hidden></p><div class="foot"><button class="btn primary" type="submit">保存</button></div></form>'
+    +'<section>'+header('已添加')+'<div class="stack"><ul class="list">'+rows.map(([a,b])=>'<li><span>'+esc(a)+'</span><small>'+esc(b)+'</small></li>').join('')+'</ul></div></section></div>';
+}
+function sourceSelect(draft) {
+  if(draft.kind!=='training'||!draft.part) return '';
+  const sessions=sessionsFor(draft.part);
+  const templates=state.templates.filter(t=>t.part===draft.part);
+  const fromHistory=sessions.map((s,index)=>[s.id,(index===0?'上一次训练 · ':'')+s.title+(s.date?' · '+s.date:' · 日期未记录')]);
+  const fromTemplate=templates.map(t=>[t.id,t.title]);
+  const importControl=(label, values, key, none)=>field(label,select(values,'','data-source="'+key+'" '+(values.length?'':'disabled'),values.length?'请选择':none));
+  return '<section class="card stack">'+header('带入动作')+'<div class="cols">'+importControl('同部位训练',fromHistory,'history','暂无同部位训练')
+    +importControl('训练模板',fromTemplate,'template','暂无同部位模板')+'</div><div class="row">'+btn('带入训练','load-history','soft','',!fromHistory.length)
+    +btn('带入模板','load-template','soft','',!fromTemplate.length)+'</div><p class="help">带入后会替换本场动作。训练带入重量和次数，模板带入空白组。</p></section>';
+}
+function draftView() {
+  const d=state.draft;
+  const training=d.kind==='training';
+  const titles=field(training?'训练标题':'模板名称','<input maxlength="80" data-draft="title" value="'+esc(d.title)+'" placeholder="'+(training?'留空则使用训练部位':'请输入模板名称')+'">');
+  const inputDate=training?field('训练日期','<input type="date" data-draft="date" value="'+esc(d.date)+'">'):'';
+  const part=field('训练部位',select(partPairs(),d.part,'data-draft="part"','选择部位'));
+  const add = d.part?btn('添加动作','pick-action','soft'):'';
+  const items=d.items.map((item,index)=>{
+    const filled=item.groups.filter(g=>g.segments.some(hasResult)).length;
+    const position='data-i="'+index+'"';
+    const reflection=training?btn(item.reflection?'编辑心得':'写心得','write-reflection','',position):'';
+    return '<article class="card item"><button type="button" class="open" data-do="open-item" data-id="'+item.id+'"><strong>'+esc(modelLabel(item))
+      +'</strong><small>'+esc(weightType(item.weightType).name)+' · '+item.groups.length+' 组'+(training&&filled?' · '+filled+' 组有数值':'')+'</small></button>'
+      +'<div class="item-actions"><details class="item-menu"><summary aria-label="动作更多操作" title="动作更多操作">⋯</summary><div class="item-popover">'
+      +reflection+btn('上移','up','',position,!index)+btn('下移','down','',position,index===d.items.length-1)+'</div></details>'
+      +btn('删除','remove-item','danger',position)+'</div></article>';
+  }).join('');
+  return '<div class="stack">'+header(training?'本次训练':'新建模板',back('ops'))+'<section class="card cols">'+inputDate+titles+part+'</section>'
+    +sourceSelect(d)+'<section>'+header('动作',add)+'<div class="stack">'+(items||empty(d.part?'添加动作后，点动作卡片查看或编辑组。':'先选择训练部位。'))+'</div></section>'
+    +'<div class="foot">'+btn(training?'保存训练':'保存模板','save-draft','primary')+'</div></div>';
+}
+function chooseAction() {
+  const shortlist=state.actions.filter(a=>a.part===state.draft.part).map(a=>[a.id,a.name]);
+  return '<div class="stack">'+header('添加到'+(state.draft.kind==='template'?'模板':'本次训练'),back('draft'))
+    +'<form class="card stack" data-form="pick">'+field('选择动作',select(shortlist,'','name="action" required','请选择动作'))
+    +(shortlist.length?'':'<p class="help">该部位还没有动作，请先从「操作」添加。</p>')
+    +'<div class="foot"><button class="btn primary" type="submit" '+(shortlist.length?'':'disabled')+'>添加动作</button></div></form></div>';
+}
+function historyText(item) {
+  return item.groups.map(group=>group.segments.map(segment=>{
+    if (segment.weight==='' && segment.reps==='') return '未记录';
+    return (segment.label?segment.label+' ':'')+(segment.weight===''?'—':segment.weight+' kg')+' × '+(segment.reps===''?(segment.note.startsWith('力竭')?'力竭':'—'):segment.reps);
+  }).join(' / ')).join('；');
+}
+function detailView() {
+  const d=state.draft, item=d.items.find(i=>i.id===activeItem);
+  if(!item) return draftView();
+  const training=d.kind==='training';
+  const w=weightType(item.weightType);
+  const catalog=state.actions.filter(a=>a.part===d.part).map(a=>[a.id,a.name]);
+  const previous=training?latestAction(d,item):null;
+  const groups=item.groups.map((g,index)=>{
+    const current=displayedType(g);
+    const groupFields=field('组类型',select(groupOptions(g).map(t=>[typeKey(t),t.name+' · '+t.count+' 对'+(t.compound&&t.name!=='复合组'?' · 复合组':'')]),typeKey(current),'data-group="'+index+'"'));
+    const slotPicker=(seq)=>current.compound?field('第 '+(seq+1)+' 对动作',select(catalog,segmentAction(item,g,seq),'data-slot-group="'+index+'" data-slot-index="'+seq+'"','选择动作'),'pair-label'):'';
+    const segments=training?'<div class="pairs">'+g.segments.map((s,seq)=>{
+      const pair='data-g="'+index+'" data-s="'+seq+'"';
+      const label=g.segments.length>1?'第 '+(seq+1)+' 段':'';
+      return '<div class="pair">'+(current.compound?slotPicker(seq):(label?'<p class="pair-label">'+esc(label)+'</p>':''))
+        +field(w.label,'<input type="number" min="0" step="any" inputmode="decimal" placeholder="kg" value="'+esc(s.weight)+'" '+pair+' data-number="weight">')
+        +field('次数','<input type="number" min="0" step="1" inputmode="numeric" placeholder="次" value="'+esc(s.reps)+'" '+pair+' data-number="reps">')
+        +'<output data-total="'+index+'-'+seq+'">'+esc(totalFor(w,s.weight))+'</output>'
+        +(s.note?'<small class="pair-note">'+esc(s.note)+'</small>':'')+'</div>';
+    }).join('')+'</div>':(current.compound?'<div class="pairs">'+g.segments.map((_,i)=>slotPicker(i)).join('')+'</div>':'')+'<p class="help">开始训练时会生成 '+g.segments.length+' 对空白重量、次数。</p>';
+    return '<section class="card group"><div class="section"><h3><span class="groupNo">'+g.no+'</span> 第 '+g.no+' 组</h3>'
+      +btn('删除组','remove-group','danger','data-i="'+index+'"',item.groups.length<=1)+'</div>'+groupFields+segments+'</section>';
+  }).join('');
+  return '<div class="stack">'+header(modelLabel(item),back('draft'))+'<section class="card cols">'
+    +field('动作',select(catalog,item.actionId,'data-item="actionId"'))
+    +field('动作重量类型',select(weightPairs(),item.weightType,'data-item="weightType"'))+'</section>'
+    +(item.note?'<small>'+esc(item.note)+'</small>':'')
+    +(previous?'<section class="card history"><h3>上次表现</h3><small>'+esc(weightType(previous.weightType).name)+' · '+esc(historyText(previous))+'</small></section>':'')
+    +(previous?.reflection?'<section class="card history"><h3>上次心得</h3><small class="reflection-text">'+esc(previous.reflection)+'</small></section>':'')
+    +header('训练组',btn('添加一组','add-group','soft'))+groups
+    +'<div class="foot">'+btn('完成动作','draft','primary')+'</div></div>';
+}
+
+
+
+
+
+
+
+
+
+
+
+function sync() {
+  persist();
+  render();
+}
+function showError(form, message) {
+  const node = form.querySelector('[role="alert"]');
+  node.textContent = message;
+  node.hidden = false;
+}
+function handleSubmit(event) {
+  const form = event.target.closest('form[data-form]');
+  if (!form) return;
+  event.preventDefault();
+  const values = Object.fromEntries(new FormData(form));
+  const kind = form.dataset.form;
+  if (kind === 'pick') {
+    if (!action(values.action) || action(values.action).part !== state.draft.part) return;
+    state.draft.items.push(workoutItem(values.action));
+    persist();
+    go('draft');
+    return;
+  }
+  const name = values.name.trim();
+  if (!name) return showError(form,'请填写名称');
+  if (kind==='part'){
+    if (state.parts.includes(name)) return showError(form,'已有同名训练部位');
+    state.parts.push(name);
+  }
+  if (kind==='action'){
+    if (!state.parts.includes(values.part)) return showError(form,'请选择训练部位');
+    if (state.actions.some(a=>a.name===name && a.part===values.part)) return showError(form,'该部位已有同名动作');
+    state.actions.push({id:id(),name,part:values.part});
+  }
+  if (kind==='type'){
+    const count=Number(values.count);
+    if (state.types.some(t=>t.name===name)) return showError(form,'已有同名组类型');
+    if(!Number.isSafeInteger(count) || count<1 || count>999) return showError(form,'请输入 1–999 的整数');
+    if (values.compound && count<2) return showError(form,'复合组至少需要两对重量和次数');
+    state.types.push({name,count,compound:!!values.compound});
+  }
+  if (kind==='weight'){
+    if (state.weights.some(w=>w.name===name)) return showError(form,'已有同名重量类型');
+    if (!values.label.trim()) return showError(form,'请填写重量输入框的标签');
+    try { compileFormula(values.formula); }
+    catch(error) { return showError(form,error.message); }
+    state.weights.push({id:id(),name,label:values.label.trim(),formula:values.formula.trim()});
+  }
+  sync();
+  toast(storageAvailable?'已保存':'已添加到当前页面，浏览器存储不可用');
+}
+function currentItem() { return state.draft?.items.find(i=>i.id===activeItem); }
+function saveDraft() {
+  const d=state.draft;
+  if (!d.part || !d.items.length) return toast('请先选择训练部位并添加动作');
+  if (d.kind==='template' && !d.title.trim()) return toast('请填写模板名称');
+  if (d.kind==='template' && state.templates.some(t=>t.title===d.title.trim()&&t.part===d.part)) return toast('同部位已有同名模板');
+  if (d.kind==='training' && !d.date) return toast('请填写训练日期');
+  for(const item of d.items) for(const g of item.groups) {
+    if(compoundType(g) && g.segments.some((_,i)=>!segmentAction(item,g,i))) return toast('请为「'+modelLabel(item)+'」第 '+g.no+' 组的每一对选择动作');
+  }
+  if(d.kind==='training') for(const item of d.items) for(const g of item.groups) for(const s of g.segments) {
+    if(s.weight!=='' && (!Number.isFinite(Number(s.weight)) || Number(s.weight)<0)) return toast('第 '+g.no+' 组的重量应为非负数');
+    if(s.reps!=='' && (!Number.isSafeInteger(Number(s.reps)) || Number(s.reps)<0)) return toast('第 '+g.no+' 组的次数应为非负整数');
+    if(s.weight!=='') try { compileFormula(weightType(item.weightType).formula)(Number(s.weight)); }
+    catch(err) { return toast('第 '+g.no+' 组无法计算总重，'+err.message); }
+  }
+  const entry=clone(d);
+  entry.title=d.title.trim() || d.part+'训练';
+  if(d.kind==='template') state.templates.push(entry);
+  else state.history.unshift(entry);
+  state.draft=null;
+  persist();
+  go('ops');
+  toast(storageAvailable?(d.kind==='template'?'训练模板已保存':'训练已保存'):'本次已保存到当前页面，浏览器存储不可用');
+}
+document.addEventListener('submit',handleSubmit);
+document.addEventListener('click',event=>{
+  const target=event.target.closest('[data-do]');
+  if(!target || target.disabled) return;
+  const cmd=target.dataset.do;
+  if(cmd==='report-range'){reportPeriod=Number(target.dataset.period);return render();}
+  if(cmd==='export-workout') return exportWorkbook();
+  if(['home','ops','part','action','weight','type','draft'].includes(cmd)) return go(cmd);
+  if(cmd==='training' || cmd==='template') {
+    if (state.draft && state.draft.kind !== cmd) {
+      state.parkedDrafts = state.parkedDrafts ?? {};
+      state.parkedDrafts[state.draft.kind] = state.draft;
+      state.draft = state.parkedDrafts[cmd] ?? null;
+      delete state.parkedDrafts[cmd];
+    } else if (!state.draft && state.parkedDrafts?.[cmd]) {
+      state.draft = state.parkedDrafts[cmd];
+      delete state.parkedDrafts[cmd];
+    }
+    begin(cmd);
+    return go('draft');
+  }
+  if(cmd==='more-pairs'||cmd==='less-pairs'){
+    const count=target.closest('form').elements.count;
+    count.value=Math.max(1,(Number(count.value)||1)+(cmd==='more-pairs'?1:-1));
+    return;
+  }
+  if(cmd==='pick-action') return go('pick');
+  if(cmd==='open-item'){activeItem=target.dataset.id;return go('detail');}
+  const draft=state.draft;
+  if(cmd==='load-history' || cmd==='load-template'){
+    const mode=cmd==='load-history'?'history':'template';
+    const selected=document.querySelector('[data-source="'+mode+'"]').value;
+    const pool=mode==='history'?sessionsFor(draft.part):state.templates.filter(t=>t.part===draft.part);
+    const chosen=pool.find(t=>t.id===selected);
+    if(!chosen) return toast(mode==='history'?'请先选择一场训练':'请先选择训练模板');
+    if(draft.items.length && !window.confirm('带入所选内容并替换目前的动作？')) return;
+    draft.items=copyItems(chosen,mode);
+    sync();
+    return toast(mode==='history'?'已带入动作、组型和训练数值':'已带入动作和空白组');
+  }
+  if(cmd==='save-draft') return saveDraft();
+  const index=Number(target.dataset.i);
+  if(cmd==='write-reflection') return openReflection(draft.items[index]);
+  if(cmd==='remove-item'){
+    const item=draft.items[index];
+    if(draft.kind==='training'&&(item.reflection||item.groups.some(g=>g.segments.some(hasResult)))&&!window.confirm('删除这个动作及其本场已填数据？')) return;
+    draft.items.splice(index,1);
+    return sync();
+  }
+  if(cmd==='up'||cmd==='down'){
+    const other=index+(cmd==='up'?-1:1);
+    if(other>=0&&other<draft.items.length) [draft.items[other],draft.items[index]]=[draft.items[index],draft.items[other]];
+    return sync();
+  }
+  const item=currentItem();
+  if(cmd==='add-group'){
+    const number=item.nextNo ?? (Math.max(0,...item.groups.map(g=>g.no))+1);
+    const previous = item.groups[item.groups.length - 1];
+    const next = group(previous ? displayedType(previous) : state.types[0],number);
+    if (previous && compoundType(previous)) {
+      next.segments.forEach((segment,index)=>{
+        const exerciseId = segmentAction(item,previous,index);
+        segment.exerciseId = exerciseId || null;
+        segment.label = action(exerciseId)?.name ?? '';
+      });
+    }
+    item.groups.push(next);
+    item.nextNo = number+1;
+    return sync();
+  }
+  if(cmd==='remove-group'){
+    const g=item.groups[index];
+    if (g.segments.some(hasResult) && !window.confirm('删除该组已填数据？')) return;
+    item.nextNo = item.nextNo ?? Math.max(...item.groups.map(g=>g.no))+1;
+    item.groups.splice(index,1);
+    return sync();
+  }
+});
+document.addEventListener('input',event=>{
+  const input=event.target;
+  const { draft, number, g, s }=input.dataset;
+  if(draft==='title'||draft==='date'){
+    state.draft[draft]=input.value;
+    return persist();
+  }
+  if(number){
+    const item=currentItem();
+    const row=item.groups[Number(g)].segments[Number(s)];
+    row[number]=input.value;
+    if(number==='weight') document.querySelector('[data-total="'+g+'-'+s+'"]').textContent=totalFor(weightType(item.weightType),input.value);
+    persist();
+  }
+});
+document.addEventListener('change',event=>{
+  const input=event.target;
+  if(input.hasAttribute('data-report-action')){reportAction=input.value;reportScope='';return render();}
+  if(input.hasAttribute('data-report-scope')){reportScope=input.value;return render();}
+  if(input.dataset.draft==='part'){
+    if(state.draft.items.length && !window.confirm('切换部位会清空本次已选动作，继续？')) {
+      input.value=state.draft.part;
+      return;
+    }
+    state.draft.part=input.value;
+    state.draft.items=[];
+    return sync();
+  }
+  const item=currentItem();
+  if(input.dataset.item){
+    item[input.dataset.item]=input.value;
+    if(input.dataset.item==='weightType'){delete item.sourceScope;item.note=(item.note||'').replace(/^原重量口径待确认。?/,'');}
+    if(input.dataset.item==='actionId') {
+      item.partnerIds=[];
+      item.note='';
+      for(const g of item.groups) if(compoundType(g) && g.segments[0]) {
+        g.segments[0].exerciseId=input.value;
+        g.segments[0].label=action(input.value)?.name ?? '';
+      }
+    }
+    return sync();
+  }
+  if(input.dataset.slotGroup!==undefined){
+    const g=item.groups[Number(input.dataset.slotGroup)];
+    const seq=Number(input.dataset.slotIndex);
+    g.segments[seq].exerciseId=input.value || null;
+    g.segments[seq].label=action(input.value)?.name ?? '';
+    return sync();
+  }
+  if(input.dataset.group!==undefined){
+    const index=Number(input.dataset.group);
+    const old=item.groups[index];
+    const type=groupOptions(old).find(t=>typeKey(t)===input.value);
+    if(!type) return;
+    if(old.segments.slice(type.count).some(hasResult)&&!window.confirm('切换组型会移除多出的已填重量和次数，继续？')){
+      input.value=typeKey(displayedType(old));
+      return;
+    }
+    const updated=group(type,old.no);
+    updated.segments=updated.segments.map((s,i)=>{
+      const retained=old.segments[i]??s;
+      const exerciseId=type.compound?(compoundType(old)?segmentAction(item,old,i):i===0?item.actionId:''):'';
+      return {...retained,exerciseId:exerciseId||null,label:action(exerciseId)?.name??''};
+    });
+    item.groups[index]=updated;
+    return sync();
+  }
+});
+const reflectionDialog = document.querySelector('#reflection-dialog');
+const reflectionForm = document.querySelector('#reflection-form');
+const reflectionField = reflectionForm.elements.reflection;
+let reflectionItemId = '';
+function updateReflectionCount() {
+  const text = Array.from(reflectionField.value);
+  if (text.length > 1000) reflectionField.value = text.slice(0, 1000).join('');
+  document.querySelector('#reflection-limit').textContent = Math.min(text.length, 1000) + ' / 1000 字';
+}
+function openReflection(item) {
+  if (!item || state.draft.kind !== 'training') return;
+  reflectionItemId = item.id;
+  document.querySelector('#reflection-action').textContent = modelLabel(item);
+  reflectionField.value = item.reflection ?? '';
+  updateReflectionCount();
+  reflectionDialog.showModal();
+  reflectionField.focus();
+}
+reflectionField.addEventListener('input', updateReflectionCount);
+document.querySelector('#cancel-reflection').addEventListener('click',()=>reflectionDialog.close());
+reflectionForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  updateReflectionCount();
+  const item = state.draft?.items.find(candidate=>candidate.id===reflectionItemId);
+  if (!item) return reflectionDialog.close();
+  item.reflection = reflectionField.value.trim();
+  reflectionDialog.close();
+  sync();
+  toast(storageAvailable?'心得已保存':'心得已保存到当前页面，浏览器存储不可用');
+});
+document.addEventListener('click',event=>{
+  document.querySelectorAll('.item-menu[open]').forEach(menu=>{
+    if (!menu.contains(event.target) || event.target.closest('[data-do]')) menu.open=false;
+  });
+});
+document.addEventListener('keydown',event=>{
+  if (event.key!=='Escape' || reflectionDialog.open) return;
+  const menu=document.querySelector('.item-menu[open]');
+  if(menu){menu.open=false;menu.querySelector('summary').focus();}
+});
+render();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
+
+
+
