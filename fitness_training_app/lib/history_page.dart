@@ -350,6 +350,24 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
     }
   }
 
+  Future<void> saveAsTemplate({required bool skipsEmpty}) async {
+    final saved = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _SaveTemplateDialog(
+        store: widget.store,
+        workout: widget.workout,
+        skipsEmpty: skipsEmpty,
+      ),
+    );
+    if (!mounted || saved != true) return;
+    // 刷新「操作」页里的训练模板列表。
+    widget.onEdited();
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('已保存为模板')));
+  }
+
   Future<void> delete() async {
     final title = widget.workout.str('title');
     if (!await confirmAction(
@@ -424,6 +442,18 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
                 trailing: const Icon(Icons.edit_outlined),
                 onTap: deleting || saving ? null : editTime,
               ),
+              if (cards.any((entry) => entry.groups.isNotEmpty))
+                OutlinedButton.icon(
+                  onPressed: deleting || saving
+                      ? null
+                      : () => saveAsTemplate(
+                          skipsEmpty: cards.any(
+                            (entry) => entry.groups.isEmpty,
+                          ),
+                        ),
+                  icon: const Icon(Icons.bookmark_add_outlined),
+                  label: const Text('保存为模板'),
+                ),
               const SizedBox(height: 12),
               if (cards.isEmpty) const Text('这场训练没有动作记录。'),
               for (final entry in cards)
@@ -502,4 +532,86 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
     final scopeLabel = scope != '明确' && weight != scope ? ' · $scope' : '';
     return '$number$action · $weight$converted × $count$scopeLabel';
   }
+}
+
+class _SaveTemplateDialog extends StatefulWidget {
+  const _SaveTemplateDialog({
+    required this.store,
+    required this.workout,
+    required this.skipsEmpty,
+  });
+
+  final TrainingStore store;
+  final RowData workout;
+  final bool skipsEmpty;
+
+  @override
+  State<_SaveTemplateDialog> createState() => _SaveTemplateDialogState();
+}
+
+class _SaveTemplateDialogState extends State<_SaveTemplateDialog> {
+  late final name = TextEditingController(text: widget.workout.str('title'));
+  bool saving = false;
+  String? error;
+
+  @override
+  void dispose() {
+    name.dispose();
+    super.dispose();
+  }
+
+  Future<void> save() async {
+    if (saving) return;
+    setState(() {
+      saving = true;
+      error = null;
+    });
+    try {
+      await widget.store.saveWorkoutAsTemplate(
+        widget.workout.str('id'),
+        name.text,
+      );
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          saving = false;
+          error = errorText(e);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: !saving,
+    child: AlertDialog(
+      scrollable: true,
+      title: const Text('保存为模板'),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: name,
+            enabled: !saving,
+            decoration: InputDecoration(labelText: '模板名称', errorText: error),
+            onSubmitted: (_) => save(),
+          ),
+          const SizedBox(height: 12),
+          const Text('只保存动作、重量类型和组结构，不包含重量、次数和心得。'),
+          if (widget.skipsEmpty) const Text('没有组的动作不会保存。'),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: saving ? null : () => Navigator.pop(context),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          onPressed: saving ? null : save,
+          child: Text(saving ? '正在保存…' : '保存'),
+        ),
+      ],
+    ),
+  );
 }

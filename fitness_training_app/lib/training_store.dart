@@ -396,6 +396,53 @@ class TrainingStore {
     return id;
   }
 
+  /// 将已完成训练的结构另存为新模板，不带重量、次数和心得。
+  Future<String> saveWorkoutAsTemplate(String workout, String name) =>
+      db.transaction(() async {
+        await _requireCompletedWorkout(workout);
+        const origin = TrainingMode.workout;
+        const target = TrainingMode.template;
+        final part = (await session(origin, workout)).str('body_part_id');
+        final id = await createTemplate(part, name);
+        var position = 0;
+        for (final old in await cards(origin, workout)) {
+          final sourceGroups = await groups(origin, old.str('id'));
+          // 模板要求每个动作至少一组，没有组的动作不复制。
+          if (sourceGroups.isEmpty) continue;
+          final card = await _insertCard(
+            target,
+            id,
+            old.str('exercise_id'),
+            old.str('weight_type_id'),
+            ++position,
+          );
+          for (final source in sourceGroups) {
+            final group = source.group;
+            final groupId = await _insertGroup(
+              target,
+              card,
+              group.number('set_no'),
+              group.str('set_type_id'),
+              group.str('set_type_name_snapshot'),
+              group.number('pair_count'),
+              group.flag('assign_exercise_per_slot'),
+            );
+            for (final slot in source.slots) {
+              await _insertSlot(
+                target,
+                groupId,
+                slot.number('slot_no'),
+                slot.str('exercise_id'),
+              );
+            }
+          }
+          await _setNextNumber(target, card, old.number('next_set_no'));
+        }
+        if (position == 0) throw const FormatException('这场训练没有可保存的组');
+        await validateTemplate(id);
+        return id;
+      });
+
   Future<String> createWorkout(
     String part,
     String title,
