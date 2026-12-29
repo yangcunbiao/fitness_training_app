@@ -169,7 +169,7 @@ void main() {
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text('已保存为模板'), findsOneWidget);
     expect(changed, 1);
-    final templates = await tester.runAsync(() => store.templates(part));
-    expect(templates!.single['name'], '新模板');
+    final templates = await store.templates(part);
+    expect(templates.single['name'], '新模板');
   });
 }
