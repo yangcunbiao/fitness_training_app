@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'body_store.dart';
 import 'training_store.dart';
 
 String _two(int value) => value.toString().padLeft(2, '0');
@@ -51,16 +52,22 @@ class _WorkoutTimerState extends State<WorkoutTimer> {
   }
 }
 
+typedef WorkoutSummary = ({WorkoutTime time, WorkoutEnergy energy});
+
 class WorkoutTimeDialog extends StatefulWidget {
   const WorkoutTimeDialog({
     super.key,
     required this.initial,
     required this.date,
+    required this.weightForDate,
+    this.initialEnergy = const WorkoutEnergy(),
     this.summary,
     this.lastEntry,
   });
 
   final WorkoutTime initial;
+  final WorkoutEnergy initialEnergy;
+  final Future<int?> Function(String? date) weightForDate;
   final String? date, summary;
   final DateTime? lastEntry;
 
@@ -74,6 +81,42 @@ class _WorkoutTimeDialogState extends State<WorkoutTimeDialog> {
   late int? durationOnly = widget.initial.durationOnly;
   late String? source = widget.initial.source;
   String? error;
+  late bool manual = widget.initialEnergy.manualKcal != null;
+  late String kcalInput = widget.initialEnergy.manualKcal?.toString() ?? '';
+  String weightInput = '';
+  int? weight;
+  bool loadingWeight = false;
+  String? weightDate;
+  int weightRequest = 0;
+
+  String? get trainingDate => start == null ? widget.date : localDate(start!);
+
+  @override
+  void initState() {
+    super.initState();
+    loadWeight();
+  }
+
+  Future<void> loadWeight() async {
+    final date = trainingDate;
+    final request = ++weightRequest;
+    weightDate = date;
+    weight = date == widget.date ? widget.initialEnergy.weightGrams : null;
+    loadingWeight = weight == null && date != null;
+    if (!loadingWeight) return;
+    try {
+      final grams = await Future.sync(() => widget.weightForDate(date));
+      if (mounted && request == weightRequest) setState(() => weight = grams);
+    } catch (_) {
+      if (mounted && request == weightRequest) {
+        setState(() => error = '体重读取失败，请输入本场体重或手填活动消耗。');
+      }
+    } finally {
+      if (mounted && request == weightRequest) {
+        setState(() => loadingWeight = false);
+      }
+    }
+  }
 
   WorkoutTime get time => WorkoutTime(
     start: start,
@@ -137,6 +180,7 @@ class _WorkoutTimeDialogState extends State<WorkoutTimeDialog> {
       source = 'manual';
       error = null;
     });
+    if (trainingDate != weightDate) loadWeight();
   }
 
   Future<void> editDuration() async {
@@ -157,15 +201,112 @@ class _WorkoutTimeDialogState extends State<WorkoutTimeDialog> {
       source = 'manual';
       error = null;
     });
+    if (trainingDate != weightDate) loadWeight();
+  }
+
+  WorkoutEnergy get energy {
+    if (manual) {
+      if (!RegExp(r'^\d{1,6}$').hasMatch(kcalInput)) {
+        throw const FormatException('请填写非负整数千卡，或选择恢复估算');
+      }
+      return WorkoutEnergy(manualKcal: int.parse(kcalInput));
+    }
+    final seconds = time.seconds;
+    if (seconds == null || seconds <= 0) return const WorkoutEnergy();
+    return WorkoutEnergy(
+      weightGrams: weight ?? BodyMetric.weight.parse(weightInput),
+    );
   }
 
   void save() {
     try {
       time.validate();
-      Navigator.pop(context, time);
+      final WorkoutSummary result = (time: time, energy: energy);
+      Navigator.pop(context, result);
     } on FormatException catch (e) {
       setState(() => error = e.message);
     }
+  }
+
+  Widget energyField() {
+    final seconds = time.seconds;
+    final hasTime = seconds != null && seconds > 0;
+    int? estimate;
+    if (!manual && hasTime) {
+      try {
+        estimate = energy.activeKcal(seconds);
+      } on FormatException {
+        // 输入过程中允许未完成的小数，提交时再提示校验错误。
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Divider(),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            const Text('活动消耗'),
+            TextButton(
+              onPressed: () => setState(() {
+                if (!manual && kcalInput.isEmpty && estimate != null) {
+                  kcalInput = '$estimate';
+                }
+                manual = !manual;
+                error = null;
+              }),
+              child: Text(manual ? '恢复估算' : '手动填写'),
+            ),
+          ],
+        ),
+        if (manual)
+          TextFormField(
+            key: const ValueKey('manualKcal'),
+            initialValue: kcalInput,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: '手填活动消耗',
+              suffixText: '千卡',
+              helperText: '不含静息消耗，修改时长不会覆盖手填值',
+              helperMaxLines: 2,
+            ),
+            onChanged: (value) => kcalInput = value,
+          )
+        else if (!hasTime)
+          const Text('填写训练时长后可自动估算。')
+        else if (loadingWeight)
+          const Text('正在读取体重…')
+        else ...[
+          if (weight == null)
+            TextFormField(
+              key: const ValueKey('sessionWeight'),
+              initialValue: weightInput,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: const InputDecoration(
+                labelText: '本场体重（选填）',
+                suffixText: 'kg',
+                helperText: '仅用于本场估算，不写入身体记录',
+                helperMaxLines: 2,
+              ),
+              onChanged: (value) => setState(() {
+                weightInput = value;
+                error = null;
+              }),
+            ),
+          if (estimate != null)
+            Text(
+              '约 $estimate 千卡 · ${WorkoutEnergy.met} MET',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          if (weight != null)
+            Text('按 ${bodyNumber(weight! / 1000)} kg 估算，已扣除静息消耗。'),
+          if (weight == null && weightInput.isEmpty)
+            const Text('没有训练当日或之前的体重记录，可填写本场体重、手填消耗或跳过。'),
+        ],
+      ],
+    );
   }
 
   Widget timeField(bool isStart) {
@@ -199,7 +340,7 @@ class _WorkoutTimeDialogState extends State<WorkoutTimeDialog> {
     final last = widget.lastEntry;
     return AlertDialog(
       scrollable: true,
-      title: Text(completing ? '本次训练总结' : '修改训练时间'),
+      title: Text(completing ? '本次训练总结' : '修改训练时间与消耗'),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -229,6 +370,7 @@ class _WorkoutTimeDialogState extends State<WorkoutTimeDialog> {
           if (widget.initial.start == null) const Text('可只填时长。留空不计入时长统计。'),
           if (start != null && localDate(start!) != widget.date)
             Text('训练日期将更新为 ${localDate(start!)}'),
+          energyField(),
           if (error != null)
             Text(
               error!,
@@ -241,7 +383,10 @@ class _WorkoutTimeDialogState extends State<WorkoutTimeDialog> {
           onPressed: () => Navigator.pop(context),
           child: Text(completing ? '继续训练' : '取消'),
         ),
-        FilledButton(onPressed: save, child: Text(completing ? '确认完成' : '保存')),
+        FilledButton(
+          onPressed: loadingWeight && !manual ? null : save,
+          child: Text(completing ? '确认完成' : '保存'),
+        ),
       ],
     );
   }

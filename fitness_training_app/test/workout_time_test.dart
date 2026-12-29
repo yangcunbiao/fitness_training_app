@@ -125,17 +125,18 @@ void main() {
   testWidgets('完成摘要默认当前时间，选择末次录入后更新时长', (tester) async {
     final start = DateTime(2025, 7, 1, 18, 30);
     final last = start.add(const Duration(minutes: 80));
-    WorkoutTime? result;
+    WorkoutSummary? result;
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
               onPressed: () async {
-                result = await showDialog<WorkoutTime>(
+                result = await showDialog<WorkoutSummary>(
                   context: context,
                   builder: (_) => WorkoutTimeDialog(
                     date: localDate(start),
+                    weightForDate: (_) async => 75000,
                     summary: '手臂训练',
                     initial: WorkoutTime(
                       start: start,
@@ -155,14 +156,17 @@ void main() {
     await tester.tap(find.text('完成训练'));
     await tester.pumpAndSettle();
     expect(find.textContaining('02:00:00'), findsOneWidget);
+    expect(find.textContaining('约 630 千卡'), findsOneWidget);
     final useLast = find.textContaining('使用最后一组时间');
     await tester.ensureVisible(useLast);
     await tester.tap(useLast);
     await tester.pumpAndSettle();
     expect(find.textContaining('01:20:00'), findsOneWidget);
+    expect(find.textContaining('约 420 千卡'), findsOneWidget);
     await tester.tap(find.text('确认完成'));
     await tester.pumpAndSettle();
-    expect(result?.end, last);
-    expect(result?.source, 'last_entry');
+    expect(result?.time.end, last);
+    expect(result?.time.source, 'last_entry');
+    expect(result?.energy.weightGrams, 75000);
   });
 }

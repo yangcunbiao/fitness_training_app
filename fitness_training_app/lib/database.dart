@@ -13,7 +13,7 @@ class TrainingDatabase extends GeneratedDatabase {
       TrainingDatabase(NativeDatabase.createInBackground(File(path)));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => const [];
@@ -24,7 +24,7 @@ class TrainingDatabase extends GeneratedDatabase {
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (_) async {
-      for (final statement in _schema) {
+      for (final statement in [..._schema, ..._energySchema]) {
         await customStatement(statement);
       }
       await _addTimestamps(_businessTables);
@@ -34,6 +34,16 @@ class TrainingDatabase extends GeneratedDatabase {
       if (from < 2) {
         for (final statement in _timingSchema) {
           await customStatement(statement);
+        }
+      }
+      if (from < 5) {
+        for (final statement in _energySchema) {
+          await customStatement(statement);
+        }
+        if (from >= 3) {
+          // 旧触发器只监听建库时已有的字段，需把新增热量列纳入比较。
+          await customStatement('DROP TRIGGER workouts_timestamps_update');
+          await _createUpdateTrigger('workouts');
         }
       }
       if (from < 3) await _addTimestamps(_businessTables);
@@ -64,20 +74,25 @@ BEGIN
                     updated_at=COALESCE(NEW.created_at, $now)
   WHERE rowid=NEW.rowid;
 END''');
-      // 只监听业务列，避免触发器自身的时间写入递归触发，也兼容联合主键。
-      final columns = await rows('PRAGMA table_info($table)');
-      final changes = columns
-          .map((column) => column['name'])
-          .where((name) => name != 'created_at' && name != 'updated_at')
-          .map((name) => 'OLD."$name" IS NOT NEW."$name"')
-          .join(' OR ');
-      await customStatement('''
+      await _createUpdateTrigger(table);
+    }
+  }
+
+  Future<void> _createUpdateTrigger(String table) async {
+    // 只监听业务列，避免触发器自身的时间写入递归触发，也兼容联合主键。
+    const now = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')";
+    final columns = await rows('PRAGMA table_info($table)');
+    final changes = columns
+        .map((column) => column['name'])
+        .where((name) => name != 'created_at' && name != 'updated_at')
+        .map((name) => 'OLD."$name" IS NOT NEW."$name"')
+        .join(' OR ');
+    await customStatement('''
 CREATE TRIGGER ${table}_timestamps_update AFTER UPDATE ON $table
 WHEN $changes
 BEGIN
   UPDATE $table SET updated_at=$now WHERE rowid=NEW.rowid;
 END''');
-    }
   }
 
   Future<List<RowData>> rows(String sql, [List<Object> args = const []]) async {
@@ -123,6 +138,12 @@ const _timingSchema = [
   'ALTER TABLE workouts ADD COLUMN time_source TEXT',
   'ALTER TABLE workout_set_entries ADD COLUMN recorded_at TEXT',
   "CREATE UNIQUE INDEX workout_running ON workouts(status) WHERE status='draft' AND started_at IS NOT NULL",
+];
+
+const _energySchema = [
+  'ALTER TABLE workouts ADD COLUMN active_kcal INTEGER',
+  'ALTER TABLE workouts ADD COLUMN energy_source TEXT',
+  'ALTER TABLE workouts ADD COLUMN energy_weight_g INTEGER',
 ];
 
 const _schema = [

@@ -89,6 +89,33 @@ class WorkoutTime {
   }
 }
 
+class WorkoutEnergy {
+  const WorkoutEnergy({this.manualKcal, this.weightGrams});
+
+  factory WorkoutEnergy.fromRow(RowData row) => WorkoutEnergy(
+    manualKcal: row['energy_source'] == 'manual'
+        ? row.optionalInt('active_kcal')
+        : null,
+    weightGrams: row.optionalInt('energy_weight_g'),
+  );
+
+  static const met = 5;
+  final int? manualKcal, weightGrams;
+
+  int? activeKcal(int? seconds) {
+    final manual = manualKcal;
+    if (manual != null) {
+      if (manual < 0) throw const FormatException('活动消耗不能为负数');
+      return manual;
+    }
+    final grams = weightGrams;
+    if (grams == null || seconds == null || seconds <= 0) return null;
+    if (grams <= 0) throw const FormatException('体重必须大于 0');
+    // 固定 5 MET，减去静息的 1 MET。按秒计算，最终四舍五入为整千卡。
+    return ((met - 1) * 3.5 * grams * seconds / (1000 * 200 * 60)).round();
+  }
+}
+
 class TrainingStore {
   TrainingStore(this.db);
   final TrainingDatabase db;
@@ -1006,7 +1033,22 @@ class TrainingStore {
     return WorkoutTime.readTime(row, 'last_entry');
   }
 
-  Future<void> finish(String workout, {WorkoutTime? time}) =>
+  Future<int?> energyWeight(String? date) async {
+    if (date == null) return null;
+    final rows = await db.rows(
+      'SELECT weight_g FROM body_measurements '
+      'WHERE weight_g IS NOT NULL AND measurement_date<=? '
+      'ORDER BY measurement_date DESC LIMIT 1',
+      [date],
+    );
+    return rows.firstOrNull?.optionalInt('weight_g');
+  }
+
+  Future<void> finish(
+    String workout, {
+    WorkoutTime? time,
+    WorkoutEnergy? energy,
+  }) =>
       db.transaction(() async {
         final row = await session(TrainingMode.workout, workout);
         if (row['status'] != 'draft') throw const FormatException('训练已完成');
@@ -1014,27 +1056,56 @@ class TrainingStore {
         final result = time ?? (start == null
             ? const WorkoutTime()
             : WorkoutTime(start: start, end: DateTime.now(), source: 'auto'));
-        await _saveTime(workout, result);
+        await _saveSummary(row, result, energy);
       });
 
-  Future<void> editCompletedTime(String workout, WorkoutTime time) =>
+  Future<void> editCompletedTime(
+    String workout,
+    WorkoutTime time, {
+    WorkoutEnergy? energy,
+  }) =>
       db.transaction(() async {
         await _requireCompletedWorkout(workout);
-        await _saveTime(workout, time);
+        final row = await session(TrainingMode.workout, workout);
+        await _saveSummary(row, time, energy);
       });
 
-  Future<void> _saveTime(String workout, WorkoutTime time) async {
+  Future<void> _saveSummary(
+    RowData row,
+    WorkoutTime time,
+    WorkoutEnergy? energy,
+  ) async {
     time.validate();
+    final date = time.start == null
+        ? row.optionalText('training_date')
+        : localDate(time.start!.toLocal());
+    final previous = WorkoutEnergy.fromRow(row);
+    // 同一天改时长时使用保存的体重快照，手填热量不随时长变化。
+    final manual = energy == null ? previous.manualKcal : energy.manualKcal;
+    final snapshot = date == row['training_date'] ? previous.weightGrams : null;
+    final grams = manual != null || time.seconds == null
+        ? null
+        : energy != null
+        ? energy.weightGrams
+        : snapshot ?? await energyWeight(date);
+    final kcal = WorkoutEnergy(
+      manualKcal: manual,
+      weightGrams: grams,
+    ).activeKcal(time.seconds);
     await db.customStatement(
       "UPDATE workouts SET status='completed', started_at=?, finished_at=?, "
-      'duration_seconds=?, time_source=?, training_date=COALESCE(?,training_date) WHERE id=?',
+      'duration_seconds=?, time_source=?, training_date=?, '
+      'active_kcal=?, energy_source=?, energy_weight_g=? WHERE id=?',
       [
         time.start?.toUtc().toIso8601String(),
         time.end?.toUtc().toIso8601String(),
         time.seconds,
         time.seconds == null ? null : time.source,
-        time.start == null ? null : localDate(time.start!.toLocal()),
-        workout,
+        date,
+        kcal,
+        kcal == null ? null : (manual == null ? 'met5' : 'manual'),
+        kcal == null ? null : grams,
+        row.str('id'),
       ],
     );
   }

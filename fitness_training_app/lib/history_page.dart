@@ -311,21 +311,36 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
   bool deleting = false;
   bool saving = false;
   late WorkoutTime time = WorkoutTime.fromRow(widget.workout);
+  late WorkoutEnergy energy = WorkoutEnergy.fromRow(widget.workout);
+  late int? kcal = widget.workout.optionalInt('active_kcal');
   late String? date = widget.workout.optionalText('training_date');
 
   Future<void> editTime() async {
-    final result = await showDialog<WorkoutTime>(
+    final result = await showDialog<WorkoutSummary>(
       context: context,
-      builder: (_) => WorkoutTimeDialog(initial: time, date: date),
+      builder: (_) => WorkoutTimeDialog(
+        initial: time,
+        initialEnergy: energy,
+        weightForDate: widget.store.energyWeight,
+        date: date,
+      ),
     );
     if (!mounted || result == null) return;
     setState(() => saving = true);
     try {
-      await widget.store.editCompletedTime(widget.workout.str('id'), result);
+      final id = widget.workout.str('id');
+      await widget.store.editCompletedTime(
+        id,
+        result.time,
+        energy: result.energy,
+      );
+      final saved = await widget.store.session(TrainingMode.workout, id);
       if (!mounted) return;
       setState(() {
-        time = result;
-        if (result.start != null) date = localDate(result.start!);
+        time = WorkoutTime.fromRow(saved);
+        energy = WorkoutEnergy.fromRow(saved);
+        kcal = saved.optionalInt('active_kcal');
+        date = saved.optionalText('training_date');
       });
       widget.onEdited();
     } catch (error) {
@@ -390,13 +405,22 @@ class _HistoryDetailPageState extends State<_HistoryDetailPage> {
                 title: Text(
                   '训练时长  ${time.seconds == null ? '未记录' : elapsedText(time.seconds!)}',
                 ),
-                subtitle: time.start == null
-                    ? null
-                    : Text(
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (time.start != null)
+                      Text(
                         '${clockText(time.start!)} → '
                         '${localDate(time.end!) == date ? '' : '${localDate(time.end!)} '}'
                         '${clockText(time.end!)}',
                       ),
+                    Text(
+                      kcal == null
+                          ? '活动消耗  未记录'
+                          : '活动消耗  $kcal 千卡 · ${energy.manualKcal == null ? '估算' : '手填'}',
+                    ),
+                  ],
+                ),
                 trailing: const Icon(Icons.edit_outlined),
                 onTap: deleting || saving ? null : editTime,
               ),

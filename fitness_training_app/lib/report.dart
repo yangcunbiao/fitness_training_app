@@ -228,6 +228,9 @@ class ReportData {
         'finished_at',
         'duration_seconds',
         'time_source',
+        'active_kcal',
+        'energy_source',
+        'energy_weight_kg',
       ],
       sessions.map(
         (row) => [
@@ -242,6 +245,9 @@ class ReportData {
           row['started_at'] == null ? null : row['finished_at'],
           row['duration_seconds'],
           row['time_source'],
+          row['active_kcal'],
+          row['energy_source'],
+          kg(row.optionalInt('energy_weight_g')),
         ],
       ),
     );
@@ -341,6 +347,9 @@ class ReportData {
         ['started_at / finished_at', '实际开始、结束时间，UTC 时间戳；未记录留空'],
         ['duration_seconds', '实际训练时长（秒），含组间休息；空值不参与时长统计'],
         ['time_source', 'auto 自动计时；last_entry 最后一次录入；manual 手动填写或修正'],
+        ['active_kcal', '活动消耗（千卡），不含静息消耗；未记录留空'],
+        ['energy_source', 'met5 按 5 MET 估算；manual 手动填写'],
+        ['energy_weight_kg', '估算时使用的体重快照（kg）；手填或未估算时留空'],
         [
           'title / status / source',
           '场次标题、状态和来源。来源为 manual、template、workout 或 import',

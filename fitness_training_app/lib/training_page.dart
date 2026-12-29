@@ -76,21 +76,22 @@ class _TrainingPageState extends State<TrainingPage> {
         (total, card) => total + card.number('confirmed_count'),
       );
       if (!mounted) return;
-      final time = await showDialog<WorkoutTime>(
+      final result = await showDialog<WorkoutSummary>(
         context: context,
         builder: (_) => WorkoutTimeDialog(
           initial: start == null
               ? const WorkoutTime()
               : WorkoutTime(start: start, end: now, source: 'auto'),
           date: session.optionalText('training_date'),
+          weightForDate: store.energyWeight,
           lastEntry: last,
           summary:
               '训练部位：${session.str('part')} · 已确认 $confirmed 组'
               '${pending > 0 ? '\n还有 $pending 组待确认，保留明细但不计入成绩。' : ''}',
         ),
       );
-      if (time == null || !mounted) return;
-      await store.finish(widget.id, time: time);
+      if (result == null || !mounted) return;
+      await store.finish(widget.id, time: result.time, energy: result.energy);
     } else {
       await store.validateTemplate(widget.id);
     }
